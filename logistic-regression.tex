@@ -1,0 +1,33 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Logistic Regression}
+
+In preparation for M3 and just for general knowledge, let's derive the link
+function (in the GLM sense) for logistic regression. Starting from the defining
+formula, we have that
+\[
+    y = \frac{M}{1 + e^{-(\beta_0 + \beta_1 t)}}
+,\]
+and it trivially follows that\footnote{Immediately taking the logarithm of \( y \) and expecting it to easily follow from there kinda doesn't work out, so we're going with this strategy.}
+\[
+    M - y = \frac{M e^{-(\beta_0 + \beta_1 t)}}{1 + e^{-(\beta_0 + \beta_1 t)}}
+.\]
+Dividing the two and taking the logarithm yields
+\[
+    \log \frac{y}{M - y} = \beta_0 + \beta_1 t
+.\]
+Thus, the link function is assuredly the expression on the left hand side.
+
+While we'd like to immediately fit this to a linear regression model, there is a slight problem: \( M \) is unknown! In other words, our model does not depend linearly on all of the parameters we wish to estimate, and we cannot apply linear regression implementations as is. Thus, we have to tweak things a little. Notice that for a fixed value of \( M \), it \textit{is} possible to compute the linear regression. Each linear regression gives us an \( R^2 \) value, which we want to maximize in order to fit the data as best as possible. Thus, we can compute the linear regression for many concrete values of \( M \) and determine which yields the highest \( R^2 \) value.
+
+Plotting out the \( R^2 \) scores for different values of \( M \), we may make the following observation: there exists exactly one extrema, which is the maximum value of \( R^2 \). I actually have no clue the extent to which this is true in general, but it can be justified with some brute force calculations, and it is a very useful assumption.
+
+A consequence of this big assumption is that the derivative of the score with respect to \( M \) is positive to the left of the extremum \( M \) and negative to the right. This allows us to binary search on the derivative, thus finding the value of \( M \) that maximizes the \( R^2 \) value.
+
+There are two reasons that come to mind as to why we would prefer this method over simply applying a gradient descent algorithm (like SciPy's \texttt{curve\_fit}, for example). Namely, 1) we need not worry about convergence errors due to large numbers (which tend to be commonplace in logistic regression) and, even more compellingly, 2) linear regression often provides more information than just a predicted mean value; they also provide information on the variance, to which we can apply the inverse link function to create meaningful confidence/credible intervals.
+
+\end{document}

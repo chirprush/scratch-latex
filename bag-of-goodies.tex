@@ -1,0 +1,178 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+% A fun collection of little tricks and patterns that appear
+% across competitive programming and contest math perchance
+\section*{An Aspiring Programmer and Mathematician's Bag of Goodies}
+
+\begin{sidebox}
+    \begin{fact}
+        For integers \( x, y \) where \( x \equiv y \pmod{2^n} \), \( 2^n \mid x \oplus y \), where \( \oplus \) denotes bitwise XOR.
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    As per the congruence, let \( x = 2^n a + r \) and \( y = 2^n b + r \), where \( 0 \le r < 2^n \). It is then clear that
+    \[
+        x \oplus y = 2^n a \oplus 2^n b
+    .\]
+    Since the greatest power of two that divides this number is the first bit
+    that is a \( 1 \), and since the first \( n - 1 \) bits are \( 0 \), at the
+    very least \( 2^n \) divides this number.
+\end{proof}
+
+\textbf{Problems}
+\begin{itemize}
+    \item \url{https://codeforces.com/contest/1991/problem/D}
+\end{itemize}
+
+\begin{sidebox}
+    \begin{fact}
+        We have that \( |x| \equiv x \pmod{2} \).
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    This is rather obvious, since \( -x \equiv x \pmod{2} \).
+\end{proof}
+
+Although this may be simplistic, it's a handy tool to have sometimes, since you can use remove the absolute value signs in an expression and determine its parity.
+
+\textbf{Problems}
+\begin{itemize}
+    \item \url{https://codeforces.com/contest/1978/problem/C}
+\end{itemize}
+
+\begin{sidebox}
+    \begin{lemma}[The Harmonic Lemma]
+        There are a maximum of \( 2 \sqrt{n} \) unique values that \( \lfloor n / i \rfloor \) takes on for fixed \( n \).
+    \end{lemma}
+\end{sidebox}
+
+\begin{sidebox}
+    \begin{lemma}
+        Let \( Q \) be an orthogonal matrix and \( \lambda \) any eigenvalue of \( Q \). Then \( |\lambda| = 1 \), and if \( Q \) is additionally symmetric, \( \lambda \in \{-1, 1\} \).
+    \end{lemma}
+\end{sidebox}
+
+\begin{proof}
+    Suppose \( \vec{v} \) is an eigenvector of \( Q \) with eigenvalue \( \lambda \). Consider the quadratic form \( (Q \vec{v})^\dagger (Q \vec{v}) = \| Q \vec{v} \|^2 \). Since \( Q \) preserves lengths, but also \( Q\vec{v} = \lambda \vec{v} \), we must have that
+    \[
+        \| \vec{v} \|^2 = |\lambda|^2 \| \vec{v} \|^2
+    ,\]
+    so \( |\lambda|^2 = 1 \) (because \( \vec{v} \) is an eigenvector it must be nonzero). Thus, \( \lambda = e^{i \theta} \).
+
+    If \( Q \) is symmetric, we reclaim by the spectral theorem that all eigenvalues must be real, and as a consequence they must be \( \pm 1 \).
+\end{proof}
+
+We remark that if \( \vec{v} \) is a real eigenvector, \( \lambda \) must be real since \( Q \) is real. In addition, if we swap out \( \dagger \) for \( T \), we get a very misleading proof.
+
+\begin{sidebox}
+    \begin{fact}
+        Let \( p \) be a prime. Then,
+        \[
+            \binom{p - 1}{k} \equiv (-1)^k \pmod{p}
+        .\]
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    Observe that
+    \[
+        \binom{p - 1}{k} \equiv \frac{(p - 1)(p - 2)\cdots(p - k)}{k!} \equiv \frac{(-1)^k k!}{k!} \equiv (-1)^k \pmod{p}
+    .\]
+    Alternatively, this is an immediate consequence of the identity \( (a + b)^p \equiv a^p + b^p \pmod{p} \), as
+    \[
+        a^{p - 1} \cdot b^0 - a^{p - 2} \cdot b^1 + \cdots + a^0 \cdot b^{p-1} \equiv \frac{a^p + b^p}{a + b} \equiv \frac{(a + b)^p}{a + b} \equiv (a + b)^{p - 1} \pmod{p}
+    .\]
+\end{proof}
+
+\begin{sidebox}
+    \begin{fact}
+        There are \( \varphi(\varphi(p^n)) \) multiplicative generators of \( \mathbb{F}_{p^n} \).
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    Take an isomorphism from \( \mathbb{F}_{p^n} \) to \( G := (\mathbb{Z}/\varphi(p^n)\mathbb{Z}, +) \) and realize that generators are preserved. For an element \( g \) to be a generator of \( G \), \( \gcd(g, \varphi(p^n)) = 1 \). Clearly, there are \( \varphi(\varphi(p^n)) \) such values.
+\end{proof}
+
+\begin{sidebox}
+    \begin{fact}
+        Suppose a polynomial \( P(x) \) with real coefficients has a positive real root \( r \). The coefficients of \( P(x) \) cannot all be positive.
+    \end{fact}
+\end{sidebox}
+
+I had a more elaborate proof of this before I realized I'm a bit silly.
+
+\begin{proof}
+    BWOC \( P(x) \) has all positive coefficients. Thus, \( P(x) > 0 \) for \( x > 0 \). Thus, \( P(r) \) cannot be zero, and we reach a contradiction.
+\end{proof}
+
+\begin{sidebox}
+    \begin{fact}
+        We have that
+        \[
+            \sum_{i = 1}^n \nu_p(i) = \sum_{i = 1}^{\lfloor \log_p n \rfloor} \left\lfloor \frac{n}{p^i} \right\rfloor
+        .\]
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    By properties of \( \nu_p \) the left-hand-side is equivalent to \( \nu_p(n!) \). The right-hand-side follows from Legendre's formula.
+\end{proof}
+
+\begin{sidebox}
+    \begin{fact}
+        Let \( Q(x) \) denote the number of square-free integers less than or
+        equal to \( x \). We then have that
+        \[
+            Q(x) = \sum_{d \le \sqrt{x}} \mu(d) \left\lfloor \frac{x}{d^2} \right\rfloor
+        .\]
+    \end{fact}
+\end{sidebox}
+
+\begin{proof}
+    Observe that the sum
+    \[
+        \sum_{d^2 \mid n} \mu(d)
+    \]
+    is \( 1 \) iff \( n \) is square-free. Thus, we have
+    \[
+        Q(x) = \sum_{n \le x} \sum_{d^2 \mid n} \mu(d) = \sum_{d \le \sqrt{x}} \mu(d) \sum_{d^2 \mid n, n \le x} 1 = \sum_{d \le \sqrt{x}} \mu(d) \left\lfloor \frac{x}{d^2} \right\rfloor
+    .\]
+\end{proof}
+
+\begin{sidebox}
+    \begin{lemma}
+        Let \( K \) be a field and \( G \subset K^\times \) a finite subgroup of the multiplicative group of \( K \). \( G \) is cyclic.
+    \end{lemma}
+\end{sidebox}
+
+\begin{proof}
+    Suppose \( G \) were not cyclic. Then, let \( \ell \) be the LCM of the orders of all elements. Clearly, \( \ell \mid |G| \) and \( \ell < |G| \) (if \( \ell = |G| \) there exists an element of order \( \ell \) which means we get a cyclic group). Since \( K \) is a field, there are \( \ell \) solutions to \( x^\ell = 1 \). However, by construction, every element of \( G \) satisfies \( x^\ell = 1 \), so there are \( |G| \) solutions to the equation. Because \( \ell \ne |G| \) we have a contradiction.
+\end{proof}
+
+This is useful for proving that \( \F_p^\times \) is cyclic, the roots of unity are cyclic, and other fun stuff.
+
+\subsection*{Quick Mentions}
+
+I should turn these into proper things once I have time.
+
+Wait Laplace's Method seems like a really cool way to estimate integrals.
+
+Wait for \( \alpha \in \mathbb{Q}[\alpha_1, \alpha_2, \ldots, \alpha_k] \), we
+can view \( x \mapsto \alpha x \) as a linear operator \( T \). The minimal
+polynomial of \( \alpha \) over \( \mathbb{Q} \) is then the (or a divisor of?)
+chracteristic polynomial of \( T \). Using standard methods, we can find the
+characteristic polynomial very easily, which allows us to compute minimal
+polynomials trivially. Wait this is cracked.
+
+Okay so if \( \operatorname{tr} A \) is the sum of the eigenvalues of \( A \) then \( \operatorname{tr} A^n \) is the sum of the \( n \)th powers of the eigenvalues of \( A \).
+
+The number of solutions to \( n^{p^k} \equiv 1 \pmod{m} \) is a power of \( p \).
+
+\end{document}

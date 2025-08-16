@@ -1,0 +1,20 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\usetikzlibrary{plotmarks}
+\usepackage{pgfplots}
+
+\begin{document}
+
+\begin{tikzpicture}
+    \begin{axis}[axis lines = left, xticklabel=\empty, yticklabel=\empty, ticks=none, xmin = 0, ymin = 0, xmax = 10, ymax = 10]
+        \foreach \i in {1, 2, 3, 4, 5, 6, 7, 8, 9} {
+            \foreach \j in {1, 2, 3, 4, 5, 6, 7, 8, 9} {
+                \addplot+[mark size=1.5pt, mark=*, forget plot] coordinates {(\i, \j)};
+            }
+        }
+    \end{axis}
+\end{tikzpicture}
+
+\end{document}

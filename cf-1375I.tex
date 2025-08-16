@@ -1,0 +1,44 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Codeforces Problem 1375I: Cubic Lattice}
+
+This is technically a \( 3500 \) problem, which makes me very huehuehuehue.
+
+\begin{blackbox}
+\begin{problem}
+    For vectors \( \vec{x}, \vec{y}, \vec{z} \in \mathbb{Z}^3 \) where
+    \[
+        \vec{x} \cdot \vec{y} = \vec{x} \cdot \vec{z} = \vec{y} \cdot \vec{z} = 0
+    \]
+    and
+    \[
+        \| \vec{x} \| = \| \vec{y} \| = \| \vec{z} \| = r
+    ,\]
+    define a \textit{cubic lattice} \( L \) to be
+    \[
+        L := \{ a\vec{x} + b\vec{y} + c \vec{z} : a, b, c \in \mathbb{Z} \}
+    .\]
+
+    Given a set of \( n \) (nonzero) points \( A \subset \mathbb{Z}^3 \) whose coordinates are not all divisible by some number (i.e. their GCD is \( 1 \)), determine a cubic lattice \( L \) such that \( A \subset L \) and \( r \) is maximized.
+
+    \vspace{0.4cm}
+
+    \textbf{Constraints.}
+    \begin{itemize}
+        \item \( 1 \le n \le 10^4 \).
+    \end{itemize}
+\end{problem}
+\end{blackbox}
+
+We can make some preliminary observations:
+\begin{itemize}
+    \item Firstly, I don't think anything too wack is going on with the GCD condition. I believe it always guarantees a solution, but that's about it.
+    \item It suffices to maximize \( r^2 \) instead of \( r \), which is better since it's always an integer.
+    \item Does the Gram-Schmidt process work here?
+\end{itemize}
+
+\end{document}

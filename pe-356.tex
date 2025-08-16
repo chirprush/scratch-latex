@@ -1,0 +1,68 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 356}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( a_n \) be the largest root of \( p(x) = x^3 - 2^n \cdot x^2 + n = 0 \).
+
+        Find the last eight digits of the following sum:
+        \[
+            \sum_{i = 1}^{30} \left\lfloor a_i^{987654321} \right\rfloor
+        .\]
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    For convenience, let \( K = 987654321 \).
+
+    We can first bound the coefficients of the polynomial. In particular for \( n > 1 \),
+    \begin{align*}
+        p(-1) = n - 1 - 2^n &< 0, \\
+        p(0) = n &> 0, \\
+        p(1) = n + 1 - 2^n &< 0
+    .\end{align*}
+    Since \( p \) is cubic, it will also eventually be positive as \( x \to +\infty \). Thus, \( p \) has three real roots \( r < s < t \), where \( |r|, |s| < 1 \) and \( |t| > 1 \). Thus,
+    \[
+        \left\lfloor a_i^K \right\rfloor = \left\lfloor t^K \right\rfloor = \left\lfloor r^K + s^K + t^K \right\rfloor = r^K + s^K + t^K
+    .\]
+    This form is desirable because it is symmetric in the roots of \( p \).
+    Thus, we are able to find its value using Newton's identities without
+    having to compute the exact roots to arbitrary precision. In particular,
+    let \( v_k = r^k + s^k + t^k \) so that
+    \[
+        v_k = 2^n v_{k - 1} - n v_{k - 3}
+    .\]
+
+    Note that this does neglect the case when \( n = 1 \). For this case, we must subtract \( 1 \) off as \( s = 1 \).
+
+    However, \( K \) is still of high order, so we must use a more efficient method rather than directly computing each term of the linear recurrence. We can use matrices to help us in this case. Let \( \vec{v}_k = \begin{bmatrix} v_{k + 2} & v_{k + 1} & v_{k} \end{bmatrix}^T \). We then have
+    \[
+        \begin{bmatrix}
+            2^n & 0 & - n \\
+            1 & 0 & 0 \\
+            0 & 1 & 0
+        \end{bmatrix} \vec{v}_{k - 1} = \vec{v}_{k}
+    .\]
+    Thus, letting the matrix above be \( A \), it suffices to find \( A^K \vec{v}_0 \), where
+    \[
+        \vec{v}_1 = \begin{bmatrix}
+            v_2 \\
+            v_1 \\
+            v_0
+        \end{bmatrix} =
+        \begin{bmatrix}
+            2^{2n} \\
+            2^n \\
+            3
+        \end{bmatrix}
+    .\]
+
+    OMG WAIT THAT'S SO SMART. Okay so basically you have to subtract \( 1 \) from every case because for \( n = 1 \) obviously there's the \( 1 \) thing but then for \( n > 1 \) we can prove that \( |s| > |r| \) so then \( t^K \) is slightly less than the Vieta sum value so it actually floors down even though \( K \) is odd.
+\end{solution}
+
+\end{document}

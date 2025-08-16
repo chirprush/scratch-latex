@@ -1,0 +1,76 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{DMP Math Notes}
+
+\subsection*{Logic}
+
+We want a rigorous mathematical language to express mathematical arguments.
+
+Modus ponens tells us that \( a \land (a \implies b) \implies b \).
+
+Logic puzzles are cool! In the example given, we have a list of some propositions that are all of very simple form. If we translate these into their propositional logic form and combine them together in conjunctive normal form, we'll find that the expression we are seeking is true.
+
+\begin{problem}
+    Let's return to the simplified list of MP-axioms. Instead of working on \( H \), let's assume that \( C \) is true.
+    \begin{multicols}{2}
+    \begin{enumerate}
+        \item \( C \implies D \) \\
+        \item \( H \implies \lnot D \) \\
+        \item \( I \implies C \) \\
+        \item \( \lnot D \land H \implies I \) \\
+        \item \( \lnot K \implies L \) \\
+        \item \( L \implies H \) \\
+        \item \( K \implies H \)
+    \end{enumerate}
+    \end{multicols}
+    Find a short argument that establishes \( X \) is true and \( X \) is false. Which variable \( X \) should you go after?
+\end{problem}
+
+\begin{solution}
+    From the assumption and 1., \( D \) is true. By 2., \( H \) is false. By 6. and 7., \( L \) and \( K \) are false. However, \( L \) cannot be false because this violates 5.. This proves that \( L \) is both true and false.
+\end{solution}
+
+\( p \) unless \( q \) means in English that we output \( p \) if \( q \) is false and otherwise we output \( q \) (i.e. true). This is just \( p \lor q \).
+
+\begin{definition}
+    We define a \textbf{propositional formula} recursively as follows:
+    \begin{itemize}
+        \item Both \( \bot \) and \( \top \) are formulae.
+        \item Every propositional variable (i.e. \( p, q, x, y, z \)) is a formula.
+        \item For formulae \( A, B \) any connective between \( A \) and \( B \) is a formula.
+        \item Any unary operation on \( A \) is a formula.
+    \end{itemize}
+\end{definition}
+
+Strict syntax is whenever we use parentheses to have absolutely no ambiguity in
+the evaluation of a statement (typically this is more how a computer sees a
+propositional formula). We shall relax these restraints by using the associativity of some connectives. We shall also ordain an order of operations. In terms of decreasing binding strength, we have
+\begin{itemize}
+    \item Negation \( \lnot \),
+    \item Conjunction \( \land \),
+    \item Disjunction \( \lor \),
+    \item Implication \( \Rightarrow \),
+    \item Biimplication \( \Leftrightarrow \)
+\end{itemize}
+
+Our convention for chaining implications is that
+\[
+    A \Rightarrow B \Rightarrow C \equiv A \Rightarrow (B \Rightarrow C)
+,\]
+although we haven't yet said what equivalence is.
+
+\begin{definition}
+    To a set of propositional variables, we can assign boolean values using a \textbf{truth assignment}, denoted \( \sigma \). Such a truth assignment also respects the syntax of propositional formulae.
+\end{definition}
+
+For example, \( \sigma(\bot) = F \) and \( \sigma(\top) = T \) and \( \sigma(A\land B) = T \)  iff \( \sigma(A) = \sigma(B) = T \).
+
+This leads to truth tables.
+
+Things to review: DNF and like their sizes idk bro I guess I kinda glossed over them.
+
+\end{document}

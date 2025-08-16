@@ -1,0 +1,59 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 942}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( R(q) \) be the smallest solution \( x \) to
+        \[
+            x^2 \equiv q \pmod{2^q - 1}
+        ,\]
+
+        Determine \( R(q) \bmod{10^9 + 7} \), where \( q = 74207281 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    The first thing that we observe (with the power of Google) is that \( p :=
+    2^q - 1 \) is a Mersenne prime! This removes the option of factoring the
+    modulus and trying CRT.
+
+    First, we can verify with quadratic reciprocity that \( q \) is indeed a
+    quadratic residue modulo \( p \). We see clearly that \( q = 4k + 1 \), so
+    \[
+        \left( \frac{2^q - 1}{q} \right) \left( \frac{q}{2^q - 1} \right) = \left( \frac{1}{q} \right) \left( \frac{q}{2^q - 1} \right) = 1
+    ,\]
+    and clearly \( 1 \) is a quadratic residue modulo \( q \), so our desired result follows.
+
+    Since \( p = 4k + 3 \), we see that
+    \[
+        x \equiv q^{(p + 1) / 4} \equiv q^{2^{q - 2}} \pmod{p}
+    .\]
+    Although we'd immediately like to apply some modular exponentiation here,
+    this is one of the few cases where it ends up being too slow, as the
+    modulus is simply far too large. In particular, it takes \( O(M q) \) time,
+    where \( M \) represents the complexity of multiplying numbers. Even using
+    the fast Fourier transform, this ends up being \( O(q^2 \log q) \), which
+    is far too slow.
+
+    However, we still have some options that can be applied if we are lucky.
+
+    \begin{question}
+        What is \( d := \operatorname{ord}(q) \)?
+    \end{question}
+    By standard reasoning, \( d \mid p - 1 = 2(2^{q - 1} - 1) \). If \( d \) is
+    small enough (\( d \ll q \)), we can sufficiently reduce the exponent and
+    calculate \( R(q) \) in time. Observe that \( q - 1 = 2^4 \cdot 3 \cdot 5 \cdot 7 \cdot 44171 \), and we have the nontrivial factorization
+    \[
+        2^{q - 1} - 1 = \prod_{d \mid q - 1} (2^{d} - 1)
+    .\]
+    Okay wait this doesn't work (as in, even after computing the exponentiation of a really big divisor it does not yield \( 1 \))
+
+    I actually have no idea what to do now!
+\end{solution}
+
+\end{document}

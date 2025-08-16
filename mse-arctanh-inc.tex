@@ -1,0 +1,34 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{MSE Hyperbolic Arctangent Increasing Proof}
+
+\begin{blackbox}
+    \begin{problem}
+        Let
+        \[
+            f(x) := \frac{\operatorname{arctanh} x^2}{\operatorname{arctanh} x}
+        .\]
+        Prove that \( f(x) \) is increasing on \( (0, 1) \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+This essentially boils down to some elementary calculus. By the regular quotient rule, we have that $ f'(x) > 0 $ iff $ h(x) := 2x \operatorname{arctanh} x - \operatorname{arctanh} x^2 > 0 $. We can verify this with the Taylor series for \( \operatorname{arctanh} x \), given by
+$$
+    \operatorname{arctanh} x = \sum_{n = 0}^{\infty} \frac{x^{2n + 1}}{2n + 1}
+.$$
+Consider the coefficients of the form $ x^{4n} $ and $ x^{4n + 2} $ in $ h(x) $. Clearly
+\begin{align*}
+    [x^{4n}] h(x) &= \frac{2}{4n - 1} > 0, \\
+    [x^{4n + 2}] h(x) &= \frac{2}{4n + 1} - \frac{1}{2n + 1} = \frac{2}{4n + 1} - \frac{2}{4n + 2} > 0
+,\end{align*}
+so $ h(x) $ is a function whose power series (valid for $ x \in (0, 1) $) has all positive coeffients. This shows that $ h(x) $ is positive on $ (0, 1) $ and thus $ f(x) $ is increasing on the same domain.
+\end{solution}
+
+This is actually all wrong since it should be \( 2x \arctanh x / 1 + x^2  \) I'm so stupid.
+
+\end{document}

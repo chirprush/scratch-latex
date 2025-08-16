@@ -1,0 +1,45 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Solving Quadratic Recurrences}
+
+% Somos sequences are a specific subset of quadratic recurrences where \( b = 0
+% \) and \( A \) is sparse (|A_ij| = 1 if i + j = k and 0 otherwise).
+
+% I want to try and compute an expression (no matter how cooked) for the recurrence
+% \[
+%     a_n = 1 + a_{n - 1} / a_{n - 2}
+% .\]
+% (or with the fraction flipped, I don't really care as long as one is doable).
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( A \in \operatorname{M}_k (\C) \) and \( \vec{b} \in \C^{k} \),
+        and let
+        \[
+            \vec{x}_n = (x_n, x_{n + 1}, \ldots, x_{n + k - 1})^\T
+        ,\]
+        where \( (x_n)_{n = 1}^\infty \) is a sequence of complex numbers.
+        Suppose that for all \( n \ge 1 \), the sequence \( x_n \) satisfies
+        the relation
+        \[
+            \vec{x}_n^\T A \vec{x}_n + \vec{b}^\T \vec{x}_n = 0
+        .\]
+        Given \( x_1, x_2, \ldots, x_{k - 1} \), how fast can we compute the sequence \( (x_n)_n \)?
+    \end{problem}
+\end{blackbox}
+
+% General methods are kind of hard. OF course, if A = 0 then we just have a
+% linear recurrence, for which techniques are readily available. When there are
+% only two terms we may take the logarithm of both sides.
+
+% For some recurrences, such as the Somos recurrences, we can utilize elliptic
+% functions. More high tech methods include holomorphic dynamics, though I
+% can't really say that I understand well how to use any of it.
+
+% We can also check for fixed points and potentially argue based on attractors
+
+\end{document}

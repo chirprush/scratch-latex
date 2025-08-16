@@ -1,0 +1,37 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{USAMTS Year 36 Round 3 Problem 4}
+
+\begin{blackbox}
+\begin{observation}[Constructing \( P \)]
+    Clearly \( P \) is the intersection of the following two lines:
+    \begin{enumerate}[topsep=0pt]
+        \item The line \( \overline{AX} \) where \( X \) is \( D \) rotated counterclockwise by the angle \( \angle BAC \) about \( A \).
+        \item The line \( \overline{CY} \) where \( Y \) is \( D \) rotated clockwise by the angle \( \angle ACB \) about \( C \).
+    \end{enumerate}
+\end{observation}
+\end{blackbox}
+
+\begin{blackbox}
+\begin{observation}[Bounding \( P \) inside]
+    Since \( P \) lies in \( \triangle ABC \), we have \( \angle BAC > \angle CAD \) and \( \angle BCA > \angle ACD \).
+\end{observation}
+\end{blackbox}
+
+\begin{blackbox}
+\begin{observation}
+    Quadrilateral \( ABCD \) is cyclic. Let \( O \)  denote the center of this circle.
+\end{observation}
+\end{blackbox}
+
+\begin{blackbox}
+\begin{observation}
+    It suffices to prove that \( P = O \) iff \( AC \perp BD \) and that \( \angle BPD = 90^\circ \) iff \( P = O \). Actually wait. That \( \angle BPD = 90^\circ \iff P = O \) is not true. The correct statement is that \( \angle BPD = 90^\circ \) iff \( P \) lies on the circle containing \( O, B, D \)
+\end{observation}
+\end{blackbox}
+
+\end{document}

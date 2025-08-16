@@ -1,0 +1,91 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Measures}
+
+\begin{problem}
+    Which of the sets are \( \sigma \)-algebras over \( X = \{ 0, 1, 2, 3, 4 \} \)?
+\end{problem}
+
+\begin{solution}
+    \begin{enumerate}
+        \item Yes
+        \item No
+        \item Yes
+        \item No
+    \end{enumerate}
+\end{solution}
+
+\begin{problem}
+    Suppose we have \( X \) as a set, \( \Sigma \) as the powerset of \( X \), and \( \mu \) as a measure that just maps to set cardinality (where we use the extended real line so that infinite sets get infinite cardinality).
+    \begin{enumerate}
+        \item Verify that \( \Sigma \) forms a \( \sigma \)-algebra over \( X \).
+        \item Verify that \( \mu \) forms a measure over \( (X, \Sigma) \).
+    \end{enumerate}
+\end{problem}
+
+\begin{solution}
+    Literally just follow the definitions.
+    \begin{enumerate}
+        \item The powerset is trivially a \( \sigma \)-algebra because it literally contains all sets.
+        \item Also literally just trivial.
+    \end{enumerate}
+\end{solution}
+
+\begin{problem}
+    Verify that in a measure space \( (X, \Sigma, \mu) \) with \( A, B \in \Sigma \), if \( A \subset B \), then \( \mu (A) \le \mu(B) \).
+\end{problem}
+
+\begin{solution}
+    Observe that \( \mu(B) = \mu(A \cup (B \setminus A)) = \mu(A) + \mu(B \setminus A) \), since \( A \) and \( B \setminus A \) are disjoint. But since measures are strictly non-negative, this gives us that \( \mu(A) \le \mu(B) \).
+\end{solution}
+
+\begin{problem}
+    Define \( A_1 := E_1 \), \( A_i := E_i \setminus A_{i-1} \) so that each \( A_i \) is mutually disjoint. In addition, notice that \( A_i \subset E_i \) so that, by the previous problem, \( \mu(A_i) \le \mu(E_i) \). Observe that
+    \begin{align*}
+        \mu \left( \bigcup_{i = 1}^{\infty} E_i \right) &= \mu \left( \bigcup_{i = 1}^{\infty} A_i \right) \\
+        &= \sum_{i = 1}^{\infty} \mu(A_i) \\
+        &\le \sum_{i = 1}^{\infty} \mu(E_i)
+    .\end{align*}
+\end{problem}
+
+\begin{problem}
+    Let \( X \) be any set and \( \Sigma \) the powerset again. Let \( x_0 \in X \) be some designated point so that \( \mu(A) = 1 \) if \( x_0 \in A \), and \( \mu(A) = 0 \) otherwise. Is \( (X, \Sigma, \mu) \) a measure space?
+\end{problem}
+
+\begin{solution}
+    We've already proved that the powerset is a valid sigma algebra, so we just need to verify the measure.
+
+    First condition is obviously upheld. So is the second condition. Surely the third condition is as well so yeah just write this up.
+\end{solution}
+
+\begin{problem}
+    Show that, for any set \( E \) and \( \varepsilon > 0 \), there exists a convex, open set \( U \) (where \( E \subset U \)) such that \( \operatorname{diam} U \le \operatorname{diam} E + \varepsilon \).
+\end{problem}
+
+\begin{solution}
+    Take
+    \[
+        U = \{ tx + (1-t)y \mid t \in [0, 1], x, y \in E \}
+    \]
+    and then claim that the diameter doesn't change?
+
+    This one might need some discussion to see if I'm missing like a counterexample and also like I don't know the best way to prove that the diameter wouldn't change if there isn't a counterexample (also it's sus because this is a bit stronger than what we're being told to prove (or is it because wouldn't the same construct exist in the limit? idk bro)).
+\end{solution}
+
+\begin{problem}
+    Which of the sets are \( (1/2) \)-covers of \( [0, 1] \)?
+\end{problem}
+
+\begin{solution}
+    \begin{enumerate}
+        \item Surely no right
+        \item No because \( [0, 1] \) is too big back
+        \item I think yes is intended but the brackets are throwing me off
+    \end{enumerate}
+\end{solution}
+
+\end{document}

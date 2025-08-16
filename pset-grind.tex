@@ -1,0 +1,1117 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Problem Set Grind}
+
+Lock in bro. ``Parkour was never about making or failing a jump, it was about getting up and trying again.'' :fire: :writing: :head\_speaking:
+
+\newpage
+
+\begin{blackbox}
+\begin{problem}[2016 AIME I \#12]
+    Find the least positive integer \( m \) such that \( m^2 - m + 11 \) is a product of at least four not necessarily distinct primes.
+\end{problem}
+\end{blackbox}
+
+\begin{solution}
+    No good factorizations. Gut intuition says modulo bash and CRT.
+
+    Can write as \( m(m-1) + 11 \) for what it's worth
+
+    Is it true that the smallest primes mean the smallest \( m \)? Not really right
+    \begin{itemize}
+        \item \( 2 \) doesn't work
+        \item \( 3 \) doesn't work
+        \item \( 5 \) doesn't work
+        \item \( 7 \) doesn't work
+        \item \( 11 \) does work \( m \equiv 0 \pmod{11} \).
+        \item \( 13 \) does work \( m \equiv 2 \pmod{13} \)
+        \item \( 17 \) does work \( m \equiv 3 \pmod{17} \).
+        \item \( 19 \) doesn't work probably idk
+        \item \( 23 \) works \( m \equiv 4 \pmod{23} \).
+    \end{itemize}
+    We have \( m = 11a \), so \( a \equiv 12 \pmod{13} \), so \( a = 13b + 12 \) and \( m = 143 b + 132 \). If we take \( b = 1 \) then clearly there are at least \( 4 \) prime factors so \( m = \boxed{275} \).
+
+    Nope this is wrong ahahahahaha
+
+    Whoospie I am stupid \( \boxed{132} \) is the answer because \( 12(131) + 1 = 121 \cdot 13 \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2023 AIME II \#13, \textcolor{red}{no solve bc bash}]
+        Let \( A \) be an acute angle such that \( \tan A = 2 \cos A \). Find the number of positive integers \( n \) less than or equal to \( 1000 \) such that \( \sec^n A + \tan^n A \) is a positive integer whose units digit is \( 9 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Let \( t = \cos A \) so that
+    \[
+        \tan A = 2 \cos A \iff \frac{\sqrt{1 - t^2}}{t} = 2t
+    ,\]
+    but algebra gives then that \( t^2 = (-1 + \sqrt{17}) / 8 \). Thus,
+    \[
+        \tan^2 A = \frac{-1 + \sqrt{17}}{2}, \quad \sec^2 A = \frac{1 + \sqrt{17}}{2}
+    .\]
+    I'm just going to assume we don't have to take square roots of these. Clearly then for the expression in the statement to be an integer \( n = 4k \). We then get
+    \[
+        \sec^n A + \tan^n A = \left( \frac{9 + \sqrt{17}}{2} \right)^k + \left( \frac{9 - \sqrt{17}}{2} \right)^k
+    ,\]
+    so then we can use standard recursive techniques. Let \( (9/2 + \sqrt{17}/2)^k = a_k + \sqrt{17} b_k \), so that
+    \begin{align*}
+        a_k &= \frac{1}{2} \left( 9 a_{k-1} + 7 b_{k-1} \right) \\
+        b_k &= \frac{1}{2} \left( a_{k-1} + 9b_{k-1} \right)
+    ,\end{align*}
+    where \( a_1 = 9/2, b_2 = 1/2 \). We desire when \( 2a_k \equiv 9 \pmod{10} \). We go
+    \[
+        \begin{bmatrix}
+            9/2 \\ 1/2
+        \end{bmatrix} \to
+        \begin{bmatrix}
+            9/2 \\ 9/2
+        \end{bmatrix} \to
+        \begin{bmatrix}
+            12 / 2 \\ 5/2
+        \end{bmatrix} \to
+        \begin{bmatrix}
+            23 / 4 \\ 17 / 4
+        \end{bmatrix} \to
+        \begin{bmatrix}
+            3 / 4 \\ 88 / 4
+        \end{bmatrix}
+    .\]
+    Okay yeah this wasn't fruitful but apparently the answer was that for \( k = 3m + 1 \) and \( k = 3m + 2 \) it works so then \( \boxed{167} \) is the answer.
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1996 USAMO \#1, \textcolor{red}{bad}]
+        Prove that the average of the numbers \( n \sin n^\circ \) (\( n = 2, 4, 6, \ldots, 180 \)) is \( \cot 1^\circ \).
+    \end{problem}
+\end{blackbox}
+
+\begin{proof}
+    For the sake of calculus, we'll use radians. Thus, it suffices to prove that
+    \[
+        \frac{1}{90} \sum_{n = 1}^{90} n \sin{\left( \frac{2 \pi n}{180} \right)} = \cot{\left( \frac{\pi}{180} \right)}
+    .\]
+    Observe that we can write the LHS as the following after taking \( x = 1 \):
+    \[
+        -\frac{1}{\pi} \sum_{n = 1}^{90} \frac{d}{dx} \cos{\left( \frac{2 \pi n}{180} \cdot x \right)} = -\frac{1}{\pi} \frac{d}{dx} \sum_{n = 1}^{90} \cos{\left( \frac{2 \pi n}{180} \cdot x \right)}
+    ,\]
+    where the sum can be expressed as the following, denoting \( t := 2 \pi x / 180 \).
+    \begin{align*}
+        \Re \sum_{n = 1}^{90} e^{i t} &= \Re \left( e^{it} \cdot \frac{e^{i 90 t} - 1}{e^{it} - 1} \right) \\
+        &= \Re ( \cos{t} + i \sin{t} ) \cdot \frac{(\cos{90t} - 1 + i \sin{90t})(\cos t - 1 - i \sin t)}{(\cos{t} - 1)^2 + \sin^2 t} \\
+        &= \Re \left( \frac{\cos{t} + i \sin{t}}{2 - 2\cos t} \right) \\
+        &\Bigl( (\cos{90t} - 1)(\cos t - 1) + \sin t \sin{90t} + i \sin{90t} (\cos t - 1) - i \sin t (\cos{90t} - 1) \Bigr)
+    .\end{align*}
+
+    \textcolor{red}{This is bad.} Yeah it turns out that the idea was to multiply everything by \( \sin 1^\circ \) and then use product to sum rule. Math is a scam.
+\end{proof}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1987 AIME \# 5]
+        Find \( 3x^2 y^2 \) if \( x \) and \( y \) are integers such that \( y^2 + 3x^2 y^2 = 30 x^2 + 517 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Surely SFFT right. Multiplying both sides by \( 3 \) and doing algebra equivalently yields
+    \begin{align*}
+        9x^2 y^2 - 90x^2 + 3y^2 - 3 \cdot 517 &= 0 \\
+        \iff (3x^2 + 1)(3y^2 - 30) &= 3 \cdot 507 = 3^2 \cdot 13^2
+    .\end{align*}
+    Since \( 3 \nmid (3x^2 + 1) \), \( 3x^2 + 1 \) is either \( 13 \) or \( 13^2 \). The latter case is impossible (\( 56 \) is not a square), so \( x = \pm2 \). Since \( 3y^2 - 30 = 3^2 \cdot 13 \), so \( y = \pm7 \). This means \( 3x^2y^2 = 12 \cdot 49 = \boxed{588} \)
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1978 USAMO \#5, \textcolor{red}{TODO}]
+        Nine mathematicians meet at an international conference and discover that among any three of them, at least two speak a common language. If each of the mathematicians speak at most three languages, prove that there are at least three of the mathematicians who can speak the same language.
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Pigeonhole does not work because each person speaks at most three
+    languages, but there are not necessarily only three languages whoops.
+    Surely graph theory is the way to go right. Define the graph such that
+    there is an edge between two people in the graph iff they share a common
+    language. We are then given for any three vertices there must exist at
+    least one edge between two of them.
+
+    Wait this is sus though because how do we factor in the at most three
+    languages per person condition.
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[Project Euler Problem 862, \textcolor{red}{Low priority TODO}]
+        Let \( T(n) \) be the number of strictly larger integers that can be formed by permuting the digits of \( n \). Define \( S(k) \) to be the sum of \( T(n) \) for all \( k \) digit numbers \( n \).
+
+        \vspace{0.3cm}
+
+        Find \( S(12) \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Major orbit stabilizer vibes here.
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2024 USAJMO \#3, \textcolor{red}{fail}]
+        Let \( a(n) \) be the sequence defined by \( a(1) = 2 \) and \( a(n + 1) = (a(n))^{n + 1} - 1 \) for each integer \( n \ge 1 \). Suppose that \( p > 2 \) is prime and \( k \) is a positive integer. Prove that some term of the sequence \( a(n) \) is divisible by \( p^k \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay I got through some of the obvious cases (if there is an even \( n \) where \( p \mid a(n) \) then we basically just win), but there's some weird LTE stuff I don't understand for when there are only odd solutions (this happens in the case of \( p = 7 \)). Revisit this later maybe aaaaaaaaaaaa my head feels so foggy I hate this
+\end{solution}
+
+\newpage
+
+\section*{Sprint 1}
+
+\begin{blackbox}
+    \begin{problem}[1985 AIME \#3]
+        Find \( c \) if \( a, b, c \) are positive integers which satisfy \( c = (a + bi)^3 - 107i \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Match up the real and imaginary parts I suppose:
+    \begin{align*}
+        c &= a^3 - 3ab^2 = a(a^2 - 3b^2) \\
+        107 &= 3a^2 b - b^3 = b(3a^2 - b^2)
+    .\end{align*}
+    Since \( 107 \), we will take \( b = 1 \) and \( 3a^2 - b^2 = 107 \) to get \( a = 6 \). We then have \( c = 6 \cdot 33 = \boxed{198} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1995 AIME \#2]
+        Find the last three digits of the product of the positive roots of \( \sqrt{1995} x^{\log_{1995} x} = x^2 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Write the equation as
+    \[
+        1995^{(\log_{1995} x)^2 + 1/2} = 1995^{2 \log_{1995} x}
+    .\]
+    Letting \( t = \log_{1995} x \), we clearly have that
+    \[
+        t^2 - 2t + 1/2 = 0
+    ,\]
+    so the product of the roots in \( x \) is \( 1995^2 \). Taking mod \( 1000 \), we get \( \boxed{025} \)
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2011 AIME I \#12]
+        Six men and some number of women stand in a line in random order. Let \( p \) be the probabiltiy that a group of at least four men stand together in the line, given that every man stands next to at least one other man. Find the least number of women in the line such that \( p \) does not exceed \( 1 \) percent.
+    \end{problem}
+\end{blackbox}
+
+\begin{problem}
+    Okay so the valid cases are having a \( 4, 5 \), or \( 6 \) group. A \( 5 \) group is impossible because then we would have a \( 1 \) group somehwere. I think counting the total number of cases is a bit annoying. Maybe it is best to just go for the whole distribution.
+
+    Suppose there are \( n \) women. When I say group cases, I mean this is the maximum size of a group in any config. Also I think we can treat the people as indistuinguishable since the permutations of all the people cancel out for the probabilities.
+    \begin{itemize}
+        \item The total number of \( 6 \) group cases is then \( \binom{n + 1}{1}  \).
+        \item The total number of \( 4 \) group cases is \( 2 \binom{n + 1}{2}  \)
+        \item The total number of \( 3 \) group cases is just choosing two \( 3 \) disjoint \( 3 \) groups, so we get \( \binom{n + 1}{2}  \) I think at least.
+        \item The total number of \( 2 \) group cases is just \( \binom{n + 1}{3}  \)
+    \end{itemize}
+    Then
+    \begin{align*}
+        p &= \frac{n + 1 + n(n + 1)}{n + 1 + n(n + 1) + n(n + 1) / 2 + n(n+1)(n - 1) / 6} \\
+        &= \frac{n + 1}{1 + n + n/2 + n(n-1) / 6} \le \frac{1}{100}
+    .\end{align*}
+    Some algebra yields \( n^2 - 592n - 594 \ge 0 \), so \( n = \boxed{594} \).
+\end{problem}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2005 AIME I \#3]
+        How many positive integers have exactly three proper divisors, each of which is less than \( 50 \)?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Three proper divisors means \( 4 \) total divisors, so we are looking at numbers of two forms:
+    \begin{itemize}
+        \item Case \( n = p^3 \). In this case \( p^2 < 50 \), so \( p = 2, 3, 5, 7 \) works. This gives \( 4 \) possible combinations.
+        \item Case \( n = pq \). In this case, \( \max{p, q} < 50 \), so we are going to be counting a whole bunch of primes.
+            \[
+                2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47
+            .\]
+            There are \( \binom{15}{2} = 105  \) possible combinations here.
+    \end{itemize}
+    Thus our answer is \( 105 + 4 = \boxed{109} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2018 AIME I \#12]
+        For every subset \( T \) of \( U = \{1, 2, 3, \ldots, 18\} \), let \( s(T) \) be the sum of the elements of \( T \), with \( s(\emptyset) := 0 \). If \( T \) is chosen at random among all subsets of \( U \), the probability that \( s(T) \) is divisible by \( 3 \) is \( \frac{m}{n} \), where \( m, n \) are relatively prime positive integers. Find \( m \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Literally just dp? And also the pattern just repeats after every \( 3 \) numbers so if I start with counts \( \vec{f} = \begin{bmatrix} a & b & c \end{bmatrix} \) for \( [0], [1], [2] \) I get back
+    \[
+        A := \begin{bmatrix}
+            4 & 2 & 2 \\
+            2 & 4 & 2 \\
+            2 & 2 & 4
+        \end{bmatrix}
+    \]
+    times \( \vec{f} \).
+
+    I want
+    \[
+        A^6 \vec{f} = 2^6 \begin{bmatrix}
+            2 & 1 & 1 \\
+            1 & 2 & 1 \\
+            1 & 1 & 2
+        \end{bmatrix}^6 \vec{f}
+    .\]
+    So I guess I'm going to start bashing.
+    \[
+        \begin{bmatrix}
+            2 & 1 & 1 \\
+            1 & 2 & 1 \\
+            1 & 1 & 2
+        \end{bmatrix}^6 \begin{bmatrix}
+            1 \\ 0 \\ 0
+        \end{bmatrix} = 
+        \begin{bmatrix}
+            6 & 5 & 5 \\
+            5 & 6 & 5 \\
+            5 & 5 & 6
+        \end{bmatrix}^3 \begin{bmatrix}
+            1 \\ 0 \\ 0
+        \end{bmatrix} =
+        \begin{bmatrix}
+            6 & 5 & 5 \\
+            5 & 6 & 5 \\
+            5 & 5 & 6
+        \end{bmatrix}^2 \begin{bmatrix}
+            6 \\ 5 \\ 5
+        \end{bmatrix} =
+        \begin{bmatrix}
+            86 & 85 & 85 \\
+            85 & 86 & 85 \\
+            85 & 85 & 86
+        \end{bmatrix} \begin{bmatrix}
+            6 \\ 5 \\ 5
+        \end{bmatrix}
+        = \begin{bmatrix}
+            1366 \\ \blacksquare \\ \blacksquare
+        \end{bmatrix}
+    .\]
+    Thus, the probability is
+    \[
+        \frac{2^6 \cdot 1366}{2^{18}} = \frac{683}{2^{11}}
+    ,\]
+    so the answer is \( \boxed{683} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2019 AIME II \#5]
+        Four ambassadors and one advisor for each of them are to be seated at a round table with \( 12 \) chairs numbered in order \( 1 \) to \( 12 \). Each ambassador must sit in an even-numbered chair. Each advisor must sit in a chair adjacent to his or her ambassador. There are \( N \) ways for the \( 8 \) people to be seated at the table under these conditions. Find the remainder when \( N \) is divided by \( 1000 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay every assignment of the ambassadors to the even chairs results in some nonzero number of total arrangements. There are actually only a couple of unique (in the sense of the size of disjoint groups) ways of assigning the ambassadors to the even chairs.
+    \begin{itemize}
+        \item A group of \( 4 \). There are \( 6 \) ways to achieve this I believe. We can permute the ambassadors any way we like, and there are \( 5 \) ways to place the advisors. This gives \( 6 \cdot 4! \cdot 5 \) arrangements.
+        \item A group of \( 2 \) and \( 2 \). There are \( 3 \) ways to achieve this. The advisors can be placed in \( 9 \) different ways. This accounts for \( 3 \cdot 4! \cdot 9 \) arrangements
+        \item A group of \( 3 \) and \( 1 \). There are \( 6 \) ways to achieve this. The advisors can be placed in \( 8 \) different ways. This accounts for \( 6 \cdot 4! \cdot 8 \) arrangements.
+    \end{itemize}
+    In total, we have \( 4!(30 + 27 + 48) = 4!(105) = 2\boxed{520} \)
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2003 AIME I \#13]
+        Let \( N \) be the number of positive integers that are less than or equal to \( 2003 \) and whose base-\( 2 \) representation has more \( 1 \)'s than \( 0 \)'s. Find the remainder when \( N \) is divided by \( 1000 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Wait okay there's surely a bijection here. \( 2003 \) is very close to \( 2047 \), so we can subtract off cases maybe. In particular, the answer is
+    \[
+    \frac{1}{2}(2048 - \{\text{number of equal bit counts} \le 2047 \}) - \{ \text{number of more one's than zero's} > 2003 \}
+    .\]
+    But clearly for the first value, we can fix the highest nonzero digit to be \( k \) (\( k \) must be odd) and then use standard counting:
+    \[
+        \{\text{number of equal bit counts} \le 2047 \} = \sum_{1 \le k \le 9} \binom{k}{\lfloor k / 2 \rfloor} = 175
+    .\]
+    For the second value, observe that
+    \[
+        2003 = 11111010011_2
+    ,\]
+    so
+    \[
+        \{ \text{number of more one's than zero's} > 2003 \} = 2047 - 2003 = 44
+    .\]
+    \textcolor{red}{Whoops no I'm making a mistake. There isn't a bijection because of leading zero digits ahhhhhhhhhhhhh that's why the first value is odd even though we would need it to be even for the bijection argument to work.}
+\end{solution}
+
+\newpage
+
+\section*{Sprint 2}
+
+\begin{blackbox}
+    \begin{problem}[2016 AMC 12A \#19]
+        Jerry starts at \( 0 \) on the real number line. He tosses a far coin \( 8 \) times. When he gets heads, he moves \( 1 \) unit in the positive direction; when he gets tails, he moves \( 1 \) unit in teh negative direction. The probability that he reaches \( 4 \) at some point during this process is \( \frac{a}{b} \), where \( a, b \) coprime. What is \( a + b \)?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay so clearly some prefix of the string must have a sum of \( 4 \). Thus,
+    we can go casewise on the length of the smallest such prefix. I conjecture that we
+    can figure out the prefix counts (not accounting for the constant multiple
+    at the end) using recursion. Let \( f(k) \) be the number of ways to assign \( k \) characters to the prefix such that no prefix of the string results in a sum of \( 4 \). For parity reasons, we must that \( f(k) = 0 \) for odd \( k \). We then have the following recurrence.
+    \[
+        f(k) = \binom{k}{(k - 4) / 2} - \sum_{4 \le i < k, i \text{ even}} \binom{k - i}{(k - i) / 2}  f(k)
+    .\]
+    With this, we compute
+    \[
+        f(4) = 1, f(6) = 4, f(8) = 14
+    ,\]
+    so our answer is
+    \[
+        \frac{f(4) \cdot 2^4 + f(6) \cdot 2^2 + f(8) \cdot 2^0}{2^8} = \frac{16 + 16 + 14}{256} = \frac{23}{128}
+    ,\]
+    so our answer is \( \boxed{151} \).
+\end{solution}
+
+This took \( 33 \) minutes oh my god
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2022 AMC 12B \#24, \textcolor{red}{weird}]
+        The figure (that isn't) below depicts a regular \( 7 \)-gon inscribed in a unit circle. What is the sum of the \( 4 \)th powers of the lengths all \( 21 \) of its edges and diagonals?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    This feels like complex number bashing. In particular, let \( t = 2 \pi / 7, \zeta := e^{i t} \), so that we wish to determine
+    \begin{align*}
+        \sum_{1 \le n < m \le 7} |\zeta^n - \zeta^m|^4 &= \sum_{1 \le n < m \le 7} \left( (\cos{nt} - \cos{mt})^2 + (\sin{nt} - \sin{mt})^2  \right)^2 \\
+        &= \sum_{1 \le n < m \le 7} \left( 2 - 2 \cos{nt} \cos{mt} - 2 \sin{nt} \sin{mt} \right)^2 \\
+        &= 4 \sum_{1 \le n < m \le 7} (1 - \cos{((n - m)t)})^2
+    .\end{align*}
+    This looks very sus and fruitful. In particular, let's look over all the values of \( n - m \). We see that every congruence class modulo \( 7 \) appears exactly \( 3 \) times. This transforms our sum into
+    \[
+        12 \sum_{k = 1}^{7} (1 - \cos{kt})^2 = 12 \sum_{k = 1}^{7} (\cos^2{kt} - 2 \cos{kt} + 1) = 84 + 12 \sum_{k = 1}^{7} \cos^2{kt}
+    .\]
+    \textcolor{red}{Nope this is wrong because it's not even divisible by \( 12 \) dang and also as it currently is \( n - m \) does not take on all equivalence classes with equal weight. Wait yeah also there was no guarantee the sum was an integer so it's actually really stupid to assume it's divisible by \( 12 \).}
+
+    Okay I'm going to modify the complex number route just slightly because it seems to work better if you use symmetry (and also more native complex number constructs). In particular, we can say that
+    \begin{align*}
+        \sum_{1 \le n < m \le 7} |\zeta^n - \zeta^m|^4 &= \frac{1}{2}\sum_{1 \le n, m \le 7} |\zeta^n - \zeta^m|^4 \\
+        &= \frac{1}{2}\sum_{1 \le n, m \le 7} ((\zeta^n - \zeta^m)(\zeta^{-n} - \zeta^{-m}))^2 \\
+        &= \frac{1}{2}\sum_{1 \le n, m \le 7} (2 - \zeta^{n - m} - \zeta^{m - n})^2 \\
+        &= \frac{1}{2}\sum_{1 \le n, m \le 7} (6 + \zeta^{2(n - m)} + \zeta^{2(m - n)} - 2\zeta^{n - m} - 2\zeta^{m - n}) \\
+    ,\end{align*}
+    but the \( \zeta \) terms disappear since \( n - m \) takes on all equivalence classes modulo \( 7 \) an equal number of times. Thus we are left with
+    \[
+        \frac{1}{2} 7^2 \cdot 6 = 3 \cdot 7^2 = \boxed{147}
+    .\]
+\end{solution}
+
+Yeah either the problems today were really hard or I just like regressed a whole bunch because dang.
+
+\newpage
+
+\section*{Sprint 3}
+
+\begin{blackbox}
+    \begin{problem}[2018 AIME I \#3]
+        Cathy has \( 5 \) red cards and \( 5 \) green cards. She shuffles the \( 10 \) cards and lays out \( 5 \) of the cards in a row in a random order. She will be happy if and only if all red cards laid out are adjacent and all the green cards laid out are adjacent. For example, card orders \( RRGGG \), \( GGGGR \), or \( RRRRR \) will make Cathy happy but \( RRRGR \) will not. The probabiltiy that Kathy will be happy is \( \frac{m}{n} \), where \( m, n \) coprime. Find \( m + n \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay they have to be contiguous segments so if we collapse all the same color cards we should just get either \( RG \) or \( GR \). Thus for a given configuration of \( x, y \) red and green cards respectively, there are only two valid configurations. Thus it suffices to count casewise on the number of cards of each color we can select. Thus, we get
+    \[
+        \frac{m}{n} = 2 \sum_{n = 0}^{5} \frac{p(n)}{\binom{5}{n}}
+    ,\]
+    where \( p(n) \) represents the probability of getting a permutation where the first \( 5 \) cards contain \( n \) \( G \)'s. Since we can view this as placing \( n \) \( G \)'s into the first half of the arrangement and \( 5 - n \) \( G \)'s into the second half, we get that
+    \[
+        p(n) = \frac{\binom{5}{n} \binom{5}{5 - n}}{\binom{10}{5}}
+    ,\]
+    which means I'm definitely doing this in the most convoluted way possible, but the answer should be
+    \[
+        \frac{m}{n} = \frac{2}{\binom{10}{5}} \left(-2 + \sum_{n = 0}^{5} \binom{5}{5 - n} \right) = \frac{2 \cdot 2^5 - 2}{\binom{10}{5}} = \frac{62}{252} = \frac{31}{126}
+    ,\]
+    so \( m + n = \boxed{157} \). Remember that we have to subtract off two cases for when there is only either one or five \( G \)'s, as we do not have a rotation situation.
+\end{solution}
+
+This took \( 35 \) minutes I'm actually so stupid bro
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2014 AIME II \#6]
+        Charles has two six-sided die. One of the die is fair, and the other die is biased so that it comes up six with probability \( \frac{2}{3} \) and each of the other five sides has probability \( \frac{1}{15} \). Charles chooses one of the two dice at random and rolls it three times. Give that the first two rolls are both sixes, the probability that the third roll will also be a six is \( \frac{p}{q} \), where \( p, q \) coprime. Find \( p + q \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Let \( F \) denote the event of having the first two rolls being six and \( L \) denote the event of having the last roll be a six as well. We want
+    \[
+        P(L | F) = \frac{P(L \cap F)}{P(F)} = \frac{\frac{1}{2} \left( \frac{2}{3} \right)^3 + \frac{1}{2} \left( \frac{1}{6} \right)^3}{\frac{1}{2} \left( \frac{2}{3} \right)^2 + \frac{1}{2} \left( \frac{1}{6} \right)^2} = \frac{65}{102}
+    ,\]
+    so \( p + q = \boxed{167} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2004 AIME I \#4]
+        Square \( ABCD \) has sides of length \( 2 \). Set \( S \) is the set of all line segments that have length \( 2 \) and whose endpoints are on adjacent sides of the square. The midpoints of the line segments in set \( S \) enclose a region whose area to the nearest hundredth is \( k \). Find \( 100k \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    This would be better with a diagram, but let the lengths of the triangle be \( x, y \) so that
+    \[
+        x^2 + y^2 = 2^2
+    ,\]
+    or reparameterized, \( x = 2\cos\theta, y = 2 \sin\theta \). The midpoint is then
+    \[
+        M: \left(2 - x + \frac{x}{2}, \frac{y}{2} \right) = (2 - \cos\theta, \sin\theta)
+    .\]
+    For \( \theta \in (0, \pi / 2) \), this is precisely all points contained within the square at a distance of \( 1 \) away from the point \( (2, 0) \). Thus \( k = 4 - \pi \), which rounds to \( 0.86 \), so the answer is \( \boxed{086} \).
+\end{solution}
+
+This session was only marginally better, but I'm pretty sure that's just because the problems were easier. I'm kinda out of it today it seems.
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2008 USAMO \#1]
+        Prove that for each positive integer \( n \), there are pairwise relatively prime integers \( k_0, k_1, \ldots, k_n \), all strictly greater than \( 1 \), such that \( k_0 k_1 \ldots k_n - 1 \) is the product of two consecutive integers.
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    In other words, we must always be able to find \( k_0, k_1, \ldots, k_n \) and \( a \) such that
+    \[
+        a(a + 1) + 1 = a^2 + a + 1 = k_0 k_1 \cdots k_n
+    .\]
+    We will first prove the following lemma.
+
+    \begin{lemma}
+        We can always find distinct primes \( k_0', k_1', \ldots, k_n' \) such that
+        \[
+            a^2 + a + 1 \equiv 0 \pmod{k_i'}
+        ,\]
+        has a solution for each \( 0 \le i \le n \).
+    \end{lemma}
+
+    \begin{proof}
+        Observe that the congruence is equivalent to finding a solution \( a \ne 1 \) to
+        \[
+            a^3 \equiv 1 \pmod{k_i'}
+        .\]
+        This is always possible when \( 3 \mid k_i' - 1 \). By Dirichlet's theorem on arithmetic progressions, there are an infinite number of primes of the form \( 3m + 1 \), so it suffices to choose \( n + 1 \) distinct primes of this form.
+    \end{proof}
+
+    With the above lemma and CRT, we can show there are always pairwise relatively prime integers \( k_0', k_1', \ldots, k_n' \) and integer \( a \) such that
+    \[
+        a(a + 1) + 1 = c k_0' k_1' \cdots k_n'
+    ,\]
+    for some nonzero constant \( c \). We now prove that we can always
+    transform the right-hand-side into \( n + 1 \) pairwise relatively prime
+    integers.
+
+    First, divide out any common factors of \( c \) into each \( k_i' \). That is, if \( d := \gcd(c, k_i') > 1 \), put \( c \leftarrow c / d \) and \( k_i \leftarrow d k_i' \). The remaining value of \( c \) after applying this process can then be multiplied into, putting \( k_0 \leftarrow c k_0 \) and \( c \leftarrow 1 \). This preserves the pairwise GCD so that we have \( k_0, k_1, \ldots, k_n \) according to the problem statement such that
+    \[
+        a(a+1) = k_0 k_1 \cdots k_n - 1
+    ,\]
+    which is what we wished to prove.
+\end{solution}
+
+\newpage
+
+\section*{Chill 2}
+
+\begin{blackbox}
+    \begin{problem}[AOPS?]
+        How many \( 4 \) element subsets of \( \{0, 1, 2, \ldots, 20 \} \) contain their sum modulo \( 21 \)?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Observe that it suffices to find a \( 3 \) element subset with sum congruent to \( 0 \) modulo \( 21 \) and then pick one of the remaining \( 18 \) numbers. I claim that the residues of \( a + b + c \) modulo \( 21 \) for not necessarily distinct \( a, b, c \) are equidistributed (consider a simple bijective argument on \( a \)). This leaves us with a total of \( 21^3 / 21 = 21^2 \) triples. We will now subtract off the cases where two or three of \( a, b, c \) are equal to get \( a, b, c \) distinct.
+    \begin{itemize}
+        \item Case two of \( a, b, c \) are equal. There are \( \binom{3}{2} = 3 \)  ways to pick a pair. The congruence reduces down to \( 2x + y \equiv 0 \pmod{21} \). Any choice of \( y \) uniquely determines the value of \( x \) so it suffices to choose \( y \) such that \( x \ne y \), which only occurs for \( y = 0, 7, 14 \). This gives \( 18 \) choices for \( y \), so there are \( 3 \cdot (21 - 3) = 54 \) triples in this case.
+        \item Case three of \( a, b, c \) are equal. This can only happen when \( a = b = c = 0, 7, 14 \), so there are \( 3 \) triples.
+    \end{itemize}
+    We can now subtract off these cases and divide by the number of permutations to get our answer as
+    \[
+        18 \cdot \frac{21^2 - 3(21 - 3) - 3}{3!} = \boxed{1152}
+    .\]
+\end{solution}
+
+\newpage
+
+\section*{Lock In 1}
+
+I need to lock in for college apps and I am shaking and I need to think better so you know what time it is.
+
+\begin{blackbox}
+    \begin{problem}[2022 AMC 10B \#21]
+        Let \( P(x) \) be a polynomial with rational coefficients such that when \( P(x) \) is divided by the polynomial \( x^2 + x + 1 \), the remainder is \( x + 2 \), and when \( P(x) \) is divided by the polynomial \( x^2 + 1 \), the remainder is \( 2x + 1 \). There is a unique polynomial of least degree with these two properties. What is the sum of the squares of the coefficients of that polynomial?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay so clearly we need to find the polynomial explicitly. I've heard that
+    CRT works for arbitrary rings, so let's try using some polynomial ring
+    magic. We have the congruences:
+    \begin{align*}
+        P(x) &\equiv x + 2 \pmod{x^2 + x + 1} \\
+        P(x) &\equiv 2x + 1 \pmod{x^2 + 1}
+    .\end{align*}
+    The first congruence gives \( P(x) = Q(x)(x^2 + x + 1) + x + 2 \), so we substitute this into the second congruence to get
+    \begin{align*}
+        Q(x)(x^2 + x + 1) + x + 2 &\equiv 2x + 1 \pmod{x^2 + 1} \\
+        xQ(x) &\equiv x - 1 \pmod{x^2 + 1}
+    .\end{align*}
+    Since we're working over \( \mathbb{Q}[x] / (x^2 + 1) \), I'm pretty sure \( x^{-1} = - x \), so
+    \[
+        Q(x) \equiv x - x^2 \equiv x + 1 \pmod{x^2 + 1}
+    .\]
+    This gives that \( P(x) = (x + 1)(x^2 + x + 1) + x + 2 = x^3 + 2x^2 + 3x + 3 \). One can verify that, indeed, both conditions are satisfied, and so the answer should be \( 1^2 + 2^2 + 3^2 + 3^2 = \boxed{23} \).
+\end{solution}
+
+\newpage
+
+\section*{Lock In 2}
+
+\begin{blackbox}
+    \begin{problem}[2016 AMC 12A \#20]
+        A binary operation \( \diamondsuit \) has the properties that \( a \diamondsuit (b \diamondsuit c) = (a \diamondsuit b) \cdot c \) and that \( a \diamondsuit a = 1 \) for all nonzero real numbers \( a, b \), and \( c \). The solution to the equation \( 2016 \diamondsuit (6 \diamondsuit x)  = 100 \) can be written as \( \frac{p}{q} \) where \( p, q \) coprime. Find \( p + q \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Wait literally is this not just division lmao. We have that
+    \[
+        x = \frac{100 \cdot 6}{2016} = \frac{75}{252} = \frac{25}{84}
+    ,\]
+    so \( p + q = \boxed{109} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2021 AMC 12B \#16]
+        Let \( g(x) \) be a polynomial with leading coefficient \( 1 \), whose three roots are the reciprocals of the three roots of \( f(x) = x^3 + ax^2 + bx + c \), where \( 1 < a < b < c \). What is \( g(1) \) in terms of \( a, b \), and \( c \)?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Wait isn't \( g(x) = f(1 / x) / c \). So \( g(1) = f(1) / c = (1 + a + b + c)/c \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2018 AIME I \#6]
+        Let \( N \) be the number of complex numbers \( z \) with the properties that \( |z| = 1 \) and \( z^{6!} - z^{5!} \) is a real number. Find the remainder when \( N \) is divided by \( 1000 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    This is equivalent to finding the the number of solutions in \( \theta \) to
+    \[
+        \sin(6! \cdot \theta) = \sin(5! \cdot \theta)
+    ,\]
+    where \( \theta \in [0, 2 \pi) \). Thus from either \( \sin(\theta) = \sin(\theta + 2 \pi) \) or \( \sin(\theta) = \sin(\pi - \theta) \), we have
+    \[
+        (6! - 5!) \theta \equiv 0 \pmod{2 \pi} \quad \text{or} \quad (6! + 5!) \theta \equiv \pi \pmod{2 \pi}
+    ,\]
+    so there are \( (6! - 5!) + (6! + 5!) = 1\boxed{440} \) solutions.
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2021 AIME II \#6]
+        For any finite set \( S \), let \( |S| \) denote the number of elements in \( S \). Find the number of ordered pairs \( (A, B) \) such that \( A \) and \( B \) are (not necessarily distinct) subsets of \( \{1, 2, 3, 4, 5 \} \) that satisfy
+        \[
+            |A| \cdot |B| = |A \cap B| \cdot |A \cup B|
+        .\]
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Let \( a = |A|, b = |B|, c = |A \cap B| \). Drawing a Venn diagram tells us that the condition is equivalent to
+    \[
+        (a + c)(b + c) = c(a + b + c) \iff ab = 0
+    .\]
+    Thus, either \( A \subseteq B, B \subseteq A \). By symmetry, it suffices to double the count of pairs where \( A \subset B \) and then subtract the cases when \( A = B \). This yields
+    \[
+        2 \left( \sum_{n = 0} \binom{5}{n} 2^n \right) - 2^5  = 2 \cdot 3^5 - 2^5 = \boxed{454}
+    .\]
+\end{solution}
+
+\newpage
+
+\section*{Chill 3}
+
+\begin{blackbox}
+    \begin{problem}[\href{https://amctrivial.com/?page=2011_AMC_12A_Problems/Problem_22}{2011 AMC 12A \#22}]
+        Let \( R \) be a unit square region and \( n \ge 4 \) an integer. A
+        point \( X \) in the interior of \( R \) is called \( n \)\textit{-ray}
+        partitional if there are \( n \) rays emanating from \( X \) that
+        divide \( R \) into \( n \) triangles of equal area. How many points
+        are \( 100 \)-ray partitional but not \( 60 \)-ray partitional?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay surely this is something to do with prime factors right. Man I suck at
+    geo why am I doing this problem.
+
+    Okay so specifically we are creating \( n \) triangles of equal area not \( n \) general regions, so we must automatically draw edges to the four vertices of the square. I'm still not seeing how there are only a finite number of possible points. Wait oh maybe I do.
+
+    Thus, suppose \( n = 4m \). Within each of the four big triangles, we can partition them however we like, so it suffices to partition them such that they are formed by some number of triangles with area \( 1 / n \). If a triangle then has area \( a \), we must have that \( a \mid n \). 
+
+    Man finish this later idk.
+
+    \begin{figure}[h]
+        \centering
+        \begin{tikzpicture}
+            \draw[gray, thick, dashed] (0, 3) -- (8, 3);
+            \draw[gray, thick, dashed] (2, 0) -- (2, 8);
+
+            \draw[thick] (0, 0) -- (8, 0) -- (8, 8) -- (0, 8) -- cycle;
+
+            \node at (2.1, 2.6) {\( X \)};
+            \fill (2, 3) circle[radius=0.7mm];
+
+            \draw[thick] (0, 0) -- (2, 3);
+            \draw[thick] (8, 0) -- (2, 3);
+            \draw[thick] (8, 8) -- (2, 3);
+            \draw[thick] (0, 8) -- (2, 3);
+
+            \node at (1, 3.3) {\( x \)};
+            \node at (6, 3.3) {\( 1 - x \)};
+            \node at (2.3, 1) {\( y \)};
+            \node at (2.7, 6) {\( 1 - y \)};
+        \end{tikzpicture}
+        \caption{Diagram for 2011 AMC 12A \#22.}
+    \end{figure}
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2017 AIME I \#12]
+        Call a set \( S \) product-free if there do not exist \( a, b, c \in S \) (not necessarily distinct) such that \( ab = c \). For example, the empty set and the set \( \{16, 20\} \) are product-free, whereas the sets \( \{4, 16\} \) and \( \{2, 8, 16\} \) are not product-free. Find the number of product-free subsets of the set \( \{1, 2, \ldots, 10\} \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Obviously \( 1 \) cannot be in \( S \) ever. Let's write out the factorizations for each possible element excluding this case then:
+    \begin{itemize}
+        \item \( 2, 3, 5, 7, 8 \) have no other factorizations (for \( 8 \), note that only \( 8 = 2 \cdot 4 \) is possible, but we cannot have \( 2, 4 \in S \) simultaneously)
+        \item \( 4 \) is only achieved by \( 2 \cdot 2 \)
+        \item \( 6 \) is only achieved by \( 2 \cdot 3 \)
+        \item \( 9 \) is only achieved by \( 3 \cdot 3 \)
+        \item \( 10 \) is only achieved by \( 2 \cdot 5 \)
+    \end{itemize}
+    Thus, we are motivated to go casewise on the value of \( D := \{ 2, 3, 5 \} \cap S \):
+    \begin{itemize}
+        \item Case \( D = \{\} \). We can freely choose any subset of \( \{ 4, 6, 7, 8, 9, 10 \} \).
+        \item Case \( D = \{ 2 \} \). We may choose from \( \{ 6, 7, 8, 9, 10 \} \).
+        \item Case \( D = \{ 3 \} \). We may choose from \( \{ 4, 6, 7, 8, 10 \} \).
+        \item Case \( D = \{ 5 \} \). We may choose from \( \{ 4, 6, 7, 8, 9, 10  \} \).
+        \item Case \( D = \{ 2, 3 \} \). We may choose from \( \{ 7, 8, 10 \} \).
+        \item Case \( D = \{ 2, 5 \} \). We may choose from \( \{ 6, 7, 8, 9 \} \).
+        \item Case \( D = \{ 3, 5 \} \). We may choose from \( \{ 4, 6, 7, 8, 10 \} \).
+        \item Case \( D = \{ 2, 3, 5 \} \). We may choose from \( \{ 7, 8 \} \).
+    \end{itemize}
+    These cases are obviously all disjoint, so the answer is \( 2 \cdot 2^6 + 3 \cdot 2^5 + 2^4 + 2^3 + 2^2 = \boxed{252} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1988 AIME \# 13]
+        Find \( a \) if \( a \) and \( b \) are integers such that \( x^2 - x - 1 \) is a factor of \( ax^{17} + bx^{16} + 1 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Polynomial division tells us that \( ax^{17} + bx^{16} + 1 = (x^2 - x - 1)Q(x) + R(x) \), where \( R(x) \) is a degree one polynomial such that \( R(\varphi) = R(\overline{\varphi}) = 0 \) (but by the conjugate root theorem the second root doesn't give any new information). Our key condition here that we will use is that \( x^2 - x - 1 = 0 \implies x^2 = x + 1 \). Thus, we can expand out powers:
+    \begin{align*}
+        x^2 &= x + 1, \\
+        x^4 &= x^2 + 2x + 1 = 3x + 2, \\
+        x^8 &= 9x^2 + 12x + 4 = 21x + 13, \\
+        x^{16} &= 441x^2 + 546x + 169 = 987x + 610, \\
+        x^{17} &= 987x^2 + 610x = 1597x + 987
+    .\end{align*}
+    Thus, we must find \( a \) in
+    \[
+        a(1597 \varphi + 987) + b(987 \varphi + 610) + 1 = 0
+    .\]
+    This splits into
+    \begin{align*}
+        (1597 + 2 \cdot 987)a + (987 + 2 \cdot 610)b &= -2 \\
+        1597a + 987b &= 0
+    .\end{align*}
+    Much algebra (although made easier by the fact that it reduces down to Fibonacci numbers) yields \( a = \boxed{987} \).
+\end{solution}
+
+\newpage
+
+\section*{Devegetation Idek Bro 1}
+
+\begin{blackbox}
+    \begin{problem}[1991 AIME \#4]
+        How many real numbers \( x \) satisfy the equation \( \frac{1}{5} \log_2 x = \sin{( 5 \pi x )} \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Well okay for \( x > 32 \) and \( x < \frac{1}{32} \) we have no solutions. Man you might have to draw a diagram for this one.
+
+    Yeah this was a no solve man
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2013 AMC 12B \#23]
+        Consider all polynomials of a complex variable, \( P(z) = 4z^4 + az^3 + bz^2 + cz + d \), where \( a, b, c, d \) are integers such that \( 0 \le d \le c \le b \le a \le 4 \), and \( P(z) \) has a zero \( z_0 \) with \( |z_0| = 1 \). What is the sum of all values \( P(1) \) over all the polynomials with these properties?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    So clearly if \( |z_0| = 1 \) it must be a root of unity and its minimal polynomial must divide \( P(z) \). Consider the following not necessarily (bc idk) disjoint cases.
+    \begin{itemize}
+        \item \( z - 1 \mid P(z) \). We can ignore this case because \( P(1)  = 0 \) hee hee
+        \item \( z + 1 \mid P(z) \). We must have \( P(-1) = 0 \), so \( 4 - a + b - c + d = (4 + b + d) - (a + c) = 0 \). The only solutions are \( (a, b, c, d) = (4, k, k, 0) \) for \( 0 \le k \le 4 \).
+        \item \( z^2 + 1 \mid P(z) \). We must have \( P(i) = (4 - b + d) + i(c - a) = 0 \). Thus, \( c = a = b = 4 \) and \( d = 0 \). This is already accounted for above.
+        \item \( z^2 + z + 1 \mid P(z) \). We must have that \( P(\omega) = \omega (4 - b + c) + (a - b + d) = 0 \). Thus, \( a = b = 4 \) and \( c = d = 0 \).
+        \item \( z^2 - z + 1 \mid P(z) \). Surely this yields the same thing right.
+        \item \( z^4 + 1 \mid P(z) \). Surely any polynomials like this or any higher degree just don't work.
+    \end{itemize}
+
+    I'm forgetting some cyclotomic polynomials but I don't think it matters. We have in total \( 6 \) tuples so \( 24 + 40 + 8 = 72 \) which is not an answer choice whoopsies. Yolo the smallest answer choice?
+
+    Ah whoops I forgot the case of \( 4z^4 + 4z^3 + 4z^2 + 4z + 4 \) man. I was actually so close
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2021 AIME I \#4]
+        Find the number of ways \( 66 \) identical coins can be separted into three nonempty piles so that there are fewer coins in the first pile than in the second pile and fewer coins in the second pile than in the third pile.
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Cool so stars and bars and subtract off the equal cases and then divide by \( 6 \) yeah.
+    \begin{itemize}
+        \item The total amount is given by like \( \binom{65}{2}  \) or something idk.
+        \item There is only \( 1 \) all equal case
+        \item For each pair where they're equal we have \( 66 = 2a + c \) but then clearly \( c \) is even so we can use stars and bars again to get something like \( \binom{32}{1} - 1 \) (subtracting off the all equal case).
+    \end{itemize}
+    Doing the numbers, we get
+    \[
+        \frac{1}{6} \left( 65 \cdot 32 - 3(32 - 1) - 1 \right) = \boxed{331}
+    .\]
+    This is very standard; I wish I could be faster at this
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1991 AIME \#10]
+        Man I don't want to write down the problem statement yap yap yap
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Okay just go through all cases I suppose.
+    \begin{itemize}
+        \item Case \( a**, b** \to 4/9 \).
+        \item Case \( aa*, ab* \to 8/81 \).
+        \item Case \( aaa, aab \to 16/729 \).
+        \item Case \( aba, abb \to 16 / 729 \).
+        \item Case \( ba*, bb* \to 8 / 81 \).
+        \item Case \( baa, bab \to 16 / 729 \).
+        \item Case \( bba, bbb \to 16 / 729 \).
+    \end{itemize}
+    Summing these yields
+    \[
+        \frac{1}{729} (4 \cdot 81 + 8 \cdot 9 + 16 + 8 \cdot 9 + 16 + 16) = \frac{516}{729} = \frac{172}{243}
+    .\]
+
+    This is definitely wrong and I'm too tired to figure out why
+\end{solution}
+
+\newpage
+
+\section*{Devegetation 2}
+
+\begin{blackbox}
+    \begin{problem}[2004 AIME I \#7]
+        Let \( C \) be the coefficient of \( x^2 \) in the expansion of the product
+        \[
+            \prod_{n = 1}^{15} (1 + (-1)^n nx) = (1 - x)(1 + 2x)(1 - 3x) \cdots (1 + 14x)(1 - 15x)
+        .\]
+        Find \( |C| \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Let \( a_n = (-1)^n n \). Clearly the answer is then
+    \[
+        \frac{1}{2} \left( \left( \sum_{n = 1}^{15} a_n \right)^2 - \sum_{n = 1}^{15} a_n^2 \right) = \frac{1}{2} \left( 64 - \frac{15 \cdot 16 \cdot 31}{6} \right) = \frac{1}{2} (64 - 1240) = -588
+    .\]
+    So the answer is \( \boxed{588} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[1983 AIME \#13]
+        For \( \{1, 2, \ldots, n\} \) and each of its non-empty subsets a unique alternating sum is defined as follows. Arrange the numbers in the subset in decreasing order and then, beginning with the largest, alternatively add and subtract successive numbers. Find the sum of all such alternating sums for \( n = 7 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    We can decompose the sum as the following
+    \[
+        \sum_{n = 1}^{7} \left( \sum_{i = 0}^{7 - n} (-1)^{i} \binom{7 - n}{i}  \right) n 
+    .\]
+    Nope this is wrong figure out why man aaaaaaaaaaaaaaaa
+\end{solution}
+
+\newpage
+
+\section*{Devegtation 3}
+
+\begin{blackbox}
+    \begin{problem}[2002 AMC 10B \#23]
+        Let \( \{ a_k \} \) be a sequence of integers such that \( a_1 = 1 \) and \( a_{m + n} = a_m + a_n + mn \), for all positive integers \( m \) and \( n \). Then \( a_{12} \) is
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Well okay we get \( a_{n + 1} = a_n + (n + 1) \). Thus, \( a_12 = 12 \cdot 13 / 2 = \boxed{78} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2011 AIME I \#11]
+        Let \( R \) be the set of all possible remainders when a number of the form \( 2^n \) (\( n \ge 0 \)) is divided by \( 1000 \). Let \( S \) be the sum of the elements in \( R \). Find the remainder when \( S \) is divided by \( 1000 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Clearly the remainders are going to be \( 1, 2, 4 \) and then all multiples of \( 8 \). Thus, the answer is \( 1 + 2 + 4 + 4 \cdot 125 \cdot 126 \equiv \boxed{007} \pmod{1000} \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2005 AMC 12A \#24]
+        Let \( P(x) = (x - 1)(x - 2)(x - 3) \). For how many polynomials \( Q(x) \) does there exist a polynomial \( R(x) \) of degree \( 3 \) such that \( P(Q(x)) = P(x) \cdot R(x) \)?
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Analyzing degrees, we assuredly must have that \( Q(x) \) is a quadratic polynomial. It suffices to consider all polynomials \( Q(x) \) such that \( P(Q(1)) = P(Q(2)) = P(Q(3)) = 0 \). Thus, \( Q(x) \in \{1, 2, 3 \} \) for \( x \in \{1, 2, 3 \} \). Of course, \( 3 \) points determine a quadratic polynomial, but we must be wary of the cases when the degree of \( Q(x) \) is less than \( 2 \). There are \( 27 \) total choices, but we subtract off \( 3 \) constant functions and \( 2 \) linear functions to get \( \boxed{22} \) valid polynomials.
+\end{solution}
+
+\newpage
+
+\section*{Chill 4}
+
+\begin{blackbox}
+    \begin{problem}[2009 AIME I \#7]
+        The sequence \( (a_n) \) satisfies \( a_1 = 1 \) and \( 5^{(a_{n + 1} - a_n)} - 1 = \frac{1}{n + \frac{2}{3}} \) for \( n \ge 1 \). Let \( k \) be the least integer greater than \( 1 \) for which \( a_k \) is an integer. Find \( k \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Observe that
+    \[
+        5^{a_k} = 5 \prod_{i = 1}^{k - 1} \frac{3(i + 1) + 2}{3i + 2} = 3k + 2
+    .\]
+    Clearly then \( a_k \) is only an integer if \( 3k + 2 \) is a pure power of \( 5 \). Setting \( 3k + 2 = 25\) doesn't work so we take \( 3k + 2 = 125 \) to get \( k = \boxed{041} \).
+\end{solution}
+
+\newpage
+
+\section*{Chill 5}
+
+\begin{blackbox}
+    \begin{problem}[2018 USAMO \#3]
+        For a given integer \( n \ge 2 \), let \( \{ a_1, a_2, \ldots, a_m \} \) be the set of positive integers less than \( n \) that are relatively prime to \( n \). Prove that if for every prime that divides \( m \) also divides \( n \), then \( a_1^k + a_2^k + \cdots + a_m^k \) is divisible by \( m \) for every positive integer \( k \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Clearly \( m = \varphi(n) \). Let's play around. By standard geometric series stuff, the sum is definitely divisible by \( n \) unconditionally. Wait can't we just say then that the power of any prime dividing \( n \) is greater than the power of any prime dividing \( m \) so divisibility by \( n \) means divisibility by \( m \)? Nah this isn't actually true in general. Take \( n = 2\cdot 5 \). Okay so why don't we just examine this specific case. The sum reduces to \( 1^k + 3^k + 7^k + 9^k \). An interesting thing that happens is all of the \( a_i \) values simplify very well under modulo \( m \). What can we say about \( n \bmod m \)? Take \( n = 2 \cdot 3 \cdot 7, m = 12 \). Yeah that's probably not interesting.
+
+    Suppose \( n = p_1^{e_1} p_2^{e_2} \cdots p_l^{e_l} \) so that we can write the following equivalence
+    \[
+        a_1^k + a_2^k + \cdots + a_m^k = \prod_{i = 1}^{l} \left( \frac{p_i^{k(e_i + 1)} - 1}{p_i^k - 1} - p_i^k \cdot \frac{}{p_i^k - 1} \right)
+    .\]
+\end{solution}
+
+\textcolor{red}{yeah bad}
+
+\newpage
+
+\section*{Chill 6 Kinda}
+
+\begin{blackbox}
+    \begin{problem}[IMO SL 2013, NT \#3]
+        Prove that there exist infinitely many positive integers \( n \) such that the largest prime divisor of \( n^4 + n^2 + 1 \) is equal to the largest prime divisor of \( (n + 1)^4 + (n + 1)^2 + 1 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Denote \( a(n) := n^2 + n + 1, f(n) := n^4 + n^2 + 1 \) so that
+    \begin{align*}
+        f(n) &= (n^2 - n + 1)(n^2 + n + 1) = a(n - 1) a(n), \\
+        f(n + 1) &= (n^2 + n + 1)(n^2 + 3n + 3) = a(n) a(n + 1)
+    .\end{align*}
+
+    \begin{claim}
+        A prime \( p \) divides \( a(n) \) iff \( p = 3 \) or \( p = 3k + 1 \).
+    \end{claim}
+
+    \begin{proof}
+        Clearly, \( p = 2 \) doesn't work. Observe that
+        \[
+            n^2 + n + 1 \equiv 0 \pmod{p} \iff (2n + 1)^2 \equiv -3 \pmod{p}
+        .\]
+        If \( p = 3 \), we take \( n = 1 \) to satisfy the congruence. The latter half of the claim can be verified by quadratic reciprocity.
+    \end{proof}
+\end{solution}
+
+\newpage
+
+\section*{CMU Putnam Integer Polynomial Problems}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( p(x) \) be a polynomial with integer coefficients. Suppose that for some positive integer \( c \), none of \( p(1), p(2), \ldots, p(c) \) are divisible by \( c \). Prove that for all integer \( b \), \( p(b) \) is nonzero.
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Since \( p(x) \) is never congruent to \( 0 \) modulo \( c \), by contrapositive \( p(x) \) can never be \( 0 \).
+\end{solution}
+
+I could elaborate more in the solution, but the idea is just very simple, so it seems unnecessary for a setting like this.
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( p(x) \) be the polynomial \( (x - a)(x - b)(x - c)(x - d) \). Assume \( p(x) = 0 \) has four distinct integral roots and that \( p(x) = 4 \) has an integral root \( k \). Show that \( k \) is the mean of \( a, b, c, d \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Being the braindead person I was, I originally tried Vieta's which is just
+    so stupid of me. Clearly \( x, a, b, c, d \) are integers so this is a
+    number theory problem. WLOG, suppose \( a < b < c < d \) and write \( p(x)
+    = (a - x)(b - x)(c - x)(d - x) = 4 \). Clearly \( a - x, b - x, c - x, d - x \)
+    are distinct. The only way this can be true with the ordering is if \( a - x = -2, b - x = -1, c - x = 1, d - x = 2 \). Adding these together and solving for \( x \) yields that \( x \) is the mean of \( a, b, c, d \).
+\end{solution}
+
+\newpage
+
+\begin{blackbox}
+    \begin{problem}[2002 USAMO \#1]
+        Let \( S \) be a set with \( 2002 \) elements, and let \( N \) be an
+        integer with \( 0 \le N \le 2^{2002} \). Prove that it is possible to
+        color every subset of \( S \) either blue or red so that the following
+        conditions hold:
+        \begin{itemize}
+            \item The union of any two red subsets is red;
+            \item The union of any two blue subsets is blue;
+            \item There are exactly \( N \) red subsets.
+        \end{itemize}
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Intuitively, any superset of a red or blue subset must be red or blue
+    respectively. I don't think it's necessarily true that a subset of a red
+    set must be red. Thus, if I pick a set of size \( k \) to be red, I have really picked \( 2^{2002 - k} \) red sets.
+\end{solution}
+
+\newpage
+
+\section*{Regrind 1}
+
+\begin{blackbox}
+    \begin{problem}[2008 AIME II Problem \#15]
+        Find the largest integer \( n \) satisfying the following conditions:
+        \begin{itemize}
+            \item \( n^2 \) can be expressed as the difference of two consecutive cubes.
+            \item \( 2n + 79 \) is a perfect square.
+        \end{itemize}
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Intuitively, we should suspect that posing the first condition yields only
+    a finite amount of prospective \( n \), for which we can choose the largest
+    one such that \( 2n + 79 \) is a perfect square (just by simple computation). Thus, we tackle the first condition. We may write it as
+    \[
+        n^2 = (a + 1)^3 - a^3 = 3a^2 + 3 a + 1
+    .\]
+    Multiplying both sides of the equation by \( 12 \), we get
+    \[
+        3(2n)^2 = 36a^2 + 36a + 12 = 9(2a + 1)^2 + 1
+    .\]
+    Thus, we have the Pell equation \( (2n)^2 - 3(2a + 1)^2 = 3 \). By Dirichlet's unit theorem, the solution set of this should be of the form
+    \[
+        2n + (2a + 1)\sqrt{3} = \bigl(2 + \sqrt{3}\bigr)^{n}
+    .\]
+    Since this is the AIME, we can just keep taking powers until we reach a number greater than around \( 1000 \) in the rational part, but I wonder why the second condition necessarily must be finite. Anyway, if we keep taking powers, we get that \( (2 + \sqrt{3})^5 = 362 + 209 \sqrt{3} \) and \( 362 + 79 = 21^2 \), so the answer is \( \boxed{181} \)
+\end{solution}
+
+\end{document}

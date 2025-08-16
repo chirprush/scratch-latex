@@ -1,0 +1,55 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{USACO 2025 Silver January}
+
+Back at it again bois I'm so cooked.
+
+\subsection*{Problem 1}
+
+Ideas:
+\begin{itemize}
+    \item Okay I'm actually throwing let's revisit the drawing board for this one
+    \item Okay so the effect of doing a reversal with \( l, r \) either leaves a cow fixed or places it somewhere else. Gee thanks captain obvious.
+    \item Okay yeah after doing the combo approach we need to make this more efficient
+    \item Because if, say, they're all the same species we are doing \( O(N^2) \) operations which is stupid.
+    \item Wait but lowkey how aaaaaaaaaaaaaaa
+    \item I'd have to make it such that I only look at each species once. Is that possible? Hmmm idk
+    \item What if we try making the solution symmetric? After all, the problem is invariant under swapping \( a \) and \( b \). 
+    \item Wait yeah consider the case when they're all equal we can do some prefix sum and binary search stuff I think.
+    \item Okay suppose its \( l, r \) and zero-indexed. Then we have \( \min\{l + 1, N - r \} \) intervals that gain points by mapping the cow, and then there are \( \binom{l + 1}{2} + \binom{N - l}{2} \) intervals that gain points by leaving the cow fixed if \( l == r \).
+\end{itemize}
+
+\subsection*{Problem 2}
+
+Ideas:
+\begin{itemize}
+    \item Okay okay so for any fixed value of \( x \) the cost is
+        \[
+            \sum_{i = 1}^{n} \min\{ (a_i - x \bmod M), M - (a_i - x \bmod M) \}
+        .\]
+    \item So we must minimize over all costs.
+    \item We can regard the subtraction as addition if we want I guess.
+    \item Okay if I increase \( x \) by \( 1 \) what happens? Hmmmm
+    \item If it's on the left side, we take away a score and if its on the right side we add a score. If it's in the middle or \( 0 \) then we don't do anything.
+    \item So can I just greedily keep on adding \( 1 \) or subtracting \( 1 \) (which does the opposite) until I can't minimize the cost anymore?
+    \item Okay yeah so we can do this chat
+    \item We can maybe do a queue thing? Wait I don't actually even know what the time complexity will be for this since we're gonna have to be roughly \( O(N \log N) \).
+    \item What if I slightly brute force? Don't we always make it such that one element is \( 0 \)? Ah but then we run into time complexity problems I think.
+    \item Okay we can sort the things and then go monkey around with critical points right (shift each to zero and all that) and we can of course determine the direction from the start trivially
+    \item It suffices to be able to efficiently compute how many elements are [left, right, special] after adding some value to \( x \).
+    \item But since \( |x| \le M / 2 \), any subtraction will turn a left into a right and a right into a maybe left that can be binary searched for.
+    \item The only thing I'm worried for is the middles
+\end{itemize}
+
+\subsection*{Problem 3}
+
+Ideas:
+\begin{itemize}
+    \item 
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,158 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+\usepackage{CJKutf8}
+
+\begin{document}
+
+\section*{Things to Look Into}
+
+\subsection*{The Haar Measure}
+
+The Haar measure is at the intersection of topology and group theory. In
+particular, for a locally compact Hausdorff topological group \( G \), there
+exists a unique (by Haar's theorem), up to a constant positive scaling factor, measure \( \mu \) that satisfies some nice properties (left translation invariance, finiteness over compact sets, outer/inner regularity, etc.).
+
+This measure is nice because it is canonical in the above sense and it allows us to very generally define some nice transformations. In particular, we have the notion of a Haar integral of some function \( f(x) \) over \( G \) to be
+\[
+    \int_G f(x) \, d\mu(x)
+,\]
+and translation invariance gives us that
+\[
+    \int_G f(x) \, d\mu(x) = \int_G f(gx)  \, d\mu(x)
+,\]
+for any \( g \in G \).
+
+This is interesting because it allows one to very generally define convolutions as such
+\[
+    (f * g)(x) := \int_G f(y)g(y^{-1} x) \, d\mu(y)
+,\]
+as well as the Fourier transform
+\[
+    \hat f (\chi) = \int  f(x) \overline{\chi (x)} \, d\mu(x)
+,\]
+where \( \chi \) is a continuous group homomorphism from \( G \) to the complex unit circle (what!). Inverting this transform gets into Pontryagin duality, which is interesting in its own right I suppose.
+
+One may check that when we take \( G = (\mathbb{R}^n, +) \), we recover our intuitive notions of these objects.
+
+This measure has applications to random matrix theory, although I'm certainly not at a level to understand them well. All this said, I'm not really sure I see the full depth of the motivation; this still feels a little like nonsensical abstraction. But oh well.
+
+I think it would be nice to write an article about these constructions and in general the canonicality of the Fourier transform as it diagonalizes the convolution operation (\href{https://mathoverflow.net/questions/446/fourier-transform-for-dummies}{more about this here}). I think this is interesting because, once one chooses the characters, it gives a general framework for the Fourier transform in different domains. In line with this being canonical, though, there are some questions that we naturally must ponder:
+\begin{itemize}
+    \item Must any convolution necessarily be the consequence of a group operation? The answer is both fortunately and unfortunately no. A good example of this is Dirichlet convolution (actually I want to write about this more as well, see below), which is not quite the consequence of a group operation, and the sum isn't fixed to be the whole group we're working with.
+    \item Are the characters we pick necessarily unique? How do we pick them?  Some research says that the characters are unique up to isomorphism, which I suppose makes sense. It seems that most of the time the characters have to do with just the roots of unity, which makes sense, but I actually don't know of a general way to pick them. For infinite groups (which I won't verify since that seems really hard) there should be some interesting stuff there that can be mentioned in passing.
+\end{itemize}
+
+Actually Dirichlet convolution is a very very interesting operation because it forms a group over suitable arithmetic functions, and in particular there is the very important group homomorphism with the Dirichlet series, which has ceratin consequences in number theory (\href{https://math.stackexchange.com/questions/21068/why-prove-that-multiplicative-functions-are-a-group-with-dirichlet-convolution}{see here}). Dirichlet convolution is also just really cool because it allows for the derivation and concise expression of some really nice number theoretic identities.
+
+BUT! Since the Dirichlet convolution forms an abelian group, we can also in theory define a Fourier transform and convolution over it LMAO. It would be fun to see what that looks like actually.
+
+I really like the idea of just an article where I go ham with Fourier transforms and convolutions and pull out a bee movie-esque quote that goes something like: "The group, of course, Fourier transforms anyway, because groups don't care what humans think is useless."
+
+I think another really cool thing to look into would be the linear algebra (and other general mathematics) that goes behind the inverting of different convolution operations. Mobius inversion is particularly interesting, and there are similar (albeit not as exciting) patterns for other styles of convolution.
+
+Okay so I've done a bit more haha funny research on the Haar measure formulation for \( (\mathbb{N}^\mathbb{N}, *) \). The underlying topology is discrete, so the Haar measure ends up a bit boringly to be the counting measure. As for the characters, I'm not quite sure (I've asked ChatGPT but I don't believe the example given is correct because it doesn't send Dirichlet convolution to complex multiplication).
+
+A likely more useful formulation would instead be truncated functions, and maybe taken over some finite field. Thus, we could also look at the group \( (\mathbb{F}_p^{\{ 1, 2, \ldots, n \}}, *) \). This also makes determining the characters a bit simpler.
+
+Wait also this is just a great opportunity to collect a bunch of different (not necessarily abelian) groups and play around with them to see what I can get. Like for example, the elliptic curves and unit quaternions are definitely groups to consider working over.
+
+\subsection*{Elliptic Curves}
+
+Specifically, I find interest in elliptic curves in number theory and maybe algebraic geometry (in this context as well, projective spaces seem interesting).
+
+Okay I have found some interesting resources that do seem rather readable and interesting:
+\begin{itemize}
+    \item \href{https://mathoverflow.net/questions/18313/what-are-the-recommended-books-for-an-introductory-study-of-elliptic-curves}{This MO thread on learning algebraic geometry and elliptic curves}
+    \item The recommended books: \href{https://books.google.com/books?id=mAJei2-JcE4C}{\textit{Rational Points on Elliptic Curves}}, \href{https://books.google.com/books?id=6y_SmPc9fh4C}{\textit{The Arithmetic of Elliptic Curves}}, \href{https://books.google.com/books?id=dnZ0Vdo-7BsC}{\textit{Advanced Topics in the Arithmetic of Elliptic Curves}}
+    \item The PUMAC round introducing algebraic geometry is lowkey not helpful because it doesn't show any interesting applications
+\end{itemize}
+
+\subsection*{PhD Qualifying Exams}
+
+I've seen some ones from Kanagawa University, and they look interesting.
+
+\subsection*{Various Statistical Models}
+
+I made a document for M3 on this topic, but it was frankly lackluster and only contained very simple regression models. I hope to explore really cool models such as:
+\begin{itemize}
+    \item Hierarchical models
+    \item ARIMA (figure out what the heck it is)
+    \item More stuff with random walks/Brownian motion/the Wiener measure/stochastic processes
+    \item Random forest models
+    \item Gaussian processes
+    \item Literally anything else I can get my hands on
+\end{itemize}
+
+These would all be pretty cool to blog about.
+
+\subsection*{Topology}
+
+Topology is something I've known of for many years at this point, but I have
+put off seriously learning it due to it seeming rather esoteric, abstract, and
+bland. After working with measures, locally compact groups, and other concepts,
+however, I've seen some of the motivations for topology. Thus, I might want to
+look at a textbook geared towards applications and actually work through some
+of it (at least skim it). For now, I'll put down some fun things from topology.
+
+Oftentimes, it is easier to specify a metric, which uniquely induces a
+topology. This saves one from having to manually verify the topology
+conditions, and it makes a lot of sense. Not every topology has an associated metric, though (look up non-metrizable spaces).
+
+\subsection*{Lie Theory!}
+
+It seems useful, and it could be paired well with topology.
+
+Lmao okay the convolutions stuff actually touches upon Lie theory a slight bit,
+but I still don't really understand it.
+
+\subsection*{Quaternions}
+
+Of course, their definition and basic properties are useful to know, but I'm
+also very interested in their algebraic properties, and I think it's a good
+springboard into other areas.
+
+\subsection*{Complex Analysis}
+
+I don't consider myself much of an analysis type, but it seems like a very cool
+subject. I suppose I'm more interested in its applications to other areas like
+physics though.
+
+\subsection*{Harmonic Analysis}
+
+Seems like a lot of cool stuff, and of course we've already explored a small
+bit of it with Pontryagin duality and the Haar measure.
+
+\subsection*{Differential Equations}
+
+Not just like standard ODEs but like the deeper differential equation theory
+and PDEs. I don't really care about memorizing strategies to solve them unless
+they're cool and memorable.
+
+\subsection*{MATLAB and R}
+
+Self explanatory
+
+\subsection*{Algebraic Geometry}
+
+Although I can't exactly shake off the feeling that I need to know a bunch of
+commutative algebra (which gets pretty dense) and category theory, algebraic
+geometry seems interesting because it's a connection of two pretty deep,
+fundamental areas. It is also a really popular field, so there are no shortage
+of resources. In particular, there seems to be a nice lecture series (I often find lectures to be more welcoming than books) on Youtube which I hope to follow.
+
+A subset of algebraic geometry, arithmetic geometry seems very interesting and
+perhaps precisely what I am looking for in terms of applications. Arithmetic geometry deals with the intersection of algebraic geometry and number theory. This field is concerned with a lot of juicy stuff like elliptic curves, which is very enticing.
+
+\subsection*{Category Theory}
+
+Somewhat begrudgingly, I concede that category theory has its purposes and
+would be interesting to learn (Aaron has done the most work in convincing me to
+be honest). I'm not really sure how deep I want to go with category theory, but
+I think getting a good idea of some of the more core topics (duality, monads in
+math, comonads, coproducts, pullbacks, etc.) would be prophylactic.  I still
+would like to know some actual non-trivial applications, though.
+
+Maybe this will be more fruitful if I actually try getting into Lean.
+
+\end{document}

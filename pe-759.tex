@@ -1,0 +1,68 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 759}
+
+\begin{blackbox}
+    \begin{problem}
+        Define \( f \) by the following conditions:
+        \begin{align*}
+            f(1) &= 1, \\
+            f(2n) &= 2 f(n), \\
+            f(2n + 1) &= 2n + 1 + 2f(n) + \frac{1}{n} f(n)
+        .\end{align*}
+        Further, define
+        \[
+            S(n) := \sum_{i = 1}^n f(i)^2
+        .\]
+        Compute \( S(10^{16}) \bmod 10^9 + 7 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Substitute \( f(n) = n g(n) \) and observe that \( g(n) = \textsf{bitcount}(n) \). Define the following sums:
+    \begin{align*}
+        G(n) &:= \sum_{i = 0}^{n - 1} g(i), \\
+        GG(n) &:= \sum_{i = 0}^{n - 1} g(i)^2, \\
+        IG(n) &:= \sum_{i = 0}^{n - 1} i g(i), \\
+        IGG(n) &:= \sum_{i = 0}^{n - 1} i g(i)^2, \\
+        IIG(n) &:= \sum_{i = 0}^{n - 1} i^2 g(i)
+    \end{align*}
+    We may derive bitwise recurrences for these sums allow us to calculate their values for a fixed \( N \) in (hopefully) \( O(\log_2 N) \) time. We will then find a similar recurrence for \( S \) and use these recurrences to compute \( S \) in a similar amount of time.
+
+    Firstly, observe that
+    \begin{align*}
+        G(2n) &= n + 2G(n), \\
+        G(2n + 1) &= G(2n) + g(2n)
+    .\end{align*}
+    Now, observe that
+    \begin{align*}
+        GG(2n) &= n + 2G(n) + 2GG(n), \\
+        GG(2n + 1) &= GG(2n) + g(2n)^2
+    .\end{align*}
+    Now, observe that
+    \begin{align*}
+        IG(2n) &= 4 IG(n) + G(n) + n^2, \\
+        IG(2n + 1) &= IG(2n) + (2n) g(2n)
+    .\end{align*}
+    Now, observe that
+    \begin{align*}
+        IGG(2n) &= 4 IGG(n) + 4 IG(n) + GG(n) + 2 G(n) + n^2, \\
+        IGG(2n + 1) &= IGG(n) + (2n) g(2n)^2
+    .\end{align*}
+    Now, observe that
+    \begin{align*}
+        IIG(2n) &= 8 IIG(n) + 4 IG(n) + G(n) + n(2n + 1)(2n - 1) / 3, \\
+        IIG(2n + 1) &= IIG(2n) + (2n)^2 g(2n)
+    .\end{align*}
+    This culminates to give us that
+    \begin{align*}
+        S(2n) &= 8 S(n) + 8 IIG(n) + 4 IGG(n) + 8 IG(n) + GG(n) + 2G(n) + n(2n + 1)(2n - 1) / 3, \\
+        S(2n + 1) &= S(2n) + (2n)^2 g(2n)^2
+    .\end{align*}
+\end{solution}
+
+\end{document}

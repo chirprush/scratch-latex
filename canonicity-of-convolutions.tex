@@ -1,0 +1,188 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{The Canonicity of Convolutions!}
+
+\subsection*{Old Notes}
+
+Some notes for the eventual article since I need to write some stuff down fr. Notation subject to mega change
+
+Observe that for any set \( A \) and field \( K \), Dirichlet convolution forms
+an abelian group over \( \mathcal{D}_A := K^\times \times K^A \) (where \( K^\times := K \setminus \{ 0 \} \) or the multiplicative subgroup).
+
+Yeah I really want to change the notation for \( \mathcal{D}_A \).
+
+There are a few cases to consider here: 
+\begin{enumerate}[topsep=0pt]
+    \item Case \( K \) is finite and \( A \) is finite. In this case, the
+        construction is rather natural. The Haar measure is the counting
+        measure (\( K \) is given the discrete topology) and even normalizable.
+        In particular, \( |\mathcal{D}_A| = (|K| - 1) |K|^{|A|} \). Since \(
+        \mathcal{D}_A \) is abelian, the fundamental theorem on abelian groups
+        tells us that it is the product of cyclic groups with relatively prime
+        order. In other words, if we let \( |K| := p^k, |A| = n-1 \), then one
+        can write \( \mathcal{D}_A \cong C_{p^k - 1} \times C_{p^{nk}} \cong C_{(p^k - 1)p^{nk}} \). I don't really care which way tbh. The probability of randomly choosing a generator is then
+        \[
+            \frac{\varphi((p^k - 1) p^{nk})}{(p^k - 1) p^{nk}} = \frac{\varphi(p^k - 1) (p^{nk} - p^{nk - 1})}{(p^k - 1) p^{nk}} \approx 1 - \frac{1}{p}
+        ,\]
+        which is really interesting as it doesn't depend on the size of \( A \)
+        (I guess it depends a little on the size of the field but meh). Since
+        this is just isomorphic to one big cyclic field, I'm pretty sure the
+        characters are just standard roots of unity.
+
+        \textbf{Update}: I have misunderstood some theorems actually. The
+        fundamental theorem on abelian groups does \textit{not} uniquely
+        determine the structure of the group. For example, consider \(
+        \mathcal{D}_2^2 \cong V_4 \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \not\cong \mathbb{Z}_4 \). In addition, Sylow's theorem does not guarantee an element of order \( 4 \).
+
+        Another thing to note, however, is that \( \mathcal{D}_A \) is dual to
+        itself in this case (because duals distribute over direct products, and \( \widehat{\mathbb{Z}}_{p^k} \cong \mathbb{Z}_{p^k} \)).
+
+    \item Case \( K \) is finite and \( A = \mathbb{N} \) (uncountably infinite
+        would be crazy bro). We still have the discrete topology, so the Haar
+        measure is the counting measure. But because \( |\mathcal{D}_A| \) is
+        infinite, we cannot normalize. I actually don't know a lot about this
+        case. Is \( \mathcal{D}_A \) finitely generated? If yes, we can use the
+        \href{https://en.wikipedia.org/wiki/Finitely_generated_abelian_group#Primary%20decomposition}{primary
+        decomposition}. If no, then this is still very interesting. I would
+        like to view \( \mathcal{D}_\mathbb{N} \) as the limit of \(
+        \mathcal{D}_A \), but does this mean the properties extend? If so, then
+        would the probability of finding a generator also extend? I mean it'd
+        be hard to tell I suppose. Also, determining the characters seems mega
+        difficult. Like yeah \( \mathcal{D}_\mathbb{N} \) is locally compact
+        and abelian so Pontryagin duality works but we aren't told how to
+        actually compute the dual group. Since our topology is discrete,
+        \href{https://math.stackexchange.com/a/1895922/1128617}{every} group
+        homomorphism to \( \mathbb{T} \) is continuous. Maybe there's some Lie
+        group stuff? I have no clue what that's all about though.
+
+        Update: we can use the tool below.
+        Update: I'm hallucinating what
+
+    \item Case \( K \) is infinite and \( A \) is finite. In this case, we take
+        the topology over \( K \) and use the product topology. I actually want
+        to limit the cases of \( K \) even more. In particular, I want to
+        assert that \( K \) cannot possibly be compact (this is what ChatGPT is
+        saying but I can't find anyone talking about it). We'll just assume
+        it's true man idk. This means we're really only considering fields like
+        \( \mathbb{Q}_p, \mathbb{R}, \mathbb{C} \) and maybe matrix groups. I
+        really can't say anything about generators. Using the tool below on
+        Pontryagin duals, though, we can find quite easily the dual group
+        (whose elements are really irrespective of the group operation, but the
+        homomorphism isn't I suppose).
+
+        Wait what am I saying. We don't have a group decomposition for \(
+        \mathcal{D}_A \); we have a product of a group and a bunch of fields.
+
+    \item Case \( K \) infinite and \( A \) infinite. According to ChatGPT, \(
+        \mathcal{D}_A \) is usually not locally compact, so we're going to
+        ignore this case.
+\end{enumerate}
+
+One really useful tool for determining dual groups is the following
+\begin{blackbox}
+\begin{theorem}
+    Let \( A, B \) be Pontryagin duals. Then,
+
+    \begin{itemize}
+        \item For finite sets \( I \), \( A^I \) and \( B^I \) are duals (intuitively).
+        \item For countably infinite \( I \), \( A^I \) and \( \bigoplus_I B \) are duals, where \( \bigoplus \) represents the direct sum taken over all elements of \( I \).
+    \end{itemize}
+
+    More generally, Pontryagin duals distribute naturally over finite direct products.
+\end{theorem}
+\end{blackbox}
+
+Also this is completely unrelated to Dirichlet convolutions but I just thought
+of another really cool group for the Haar measure to work over: the group of
+rotation matrices.
+
+Another very interesting example are the profinite groups, which have the Krull
+topology and all have a Haar measure defined over them. These are a cool family
+of examples since they aren't trivial (i.e. they don't have the discrete
+topology) and they do interface with number theory. Namely, the Galois group of
+an infinite degree field extension is profinite.
+
+\subsection*{New Notes}
+
+Chat okay the first thing to realize is that \( K \) need not be a field: for a natural number domain, we actually only need division for the first element, so we can make \( K \) a commutative ring.
+
+However, we can go in a different direction. What if we make the domain a commutative ring? This makes induction and inverses a little bit sus, but it seems like a very interesting prospect. In total, this actually allows us to define number theoretic functions on arbitrary commutative rings in an interesting way, which is something I very much want to explore. A prototypical example of a nice ring to work with would be the Gaussian integers (maybe polynomial rings will work too?).
+
+Slightly related, but I was wondering whether there was an extension of the
+cyclotomic polynomials to the Gaussian integers or other commutative ring
+domains. Very interesting stuff.
+
+Hmmm, complex exponents are kinda sus though I'm not sure if there's much in that regard.
+
+\subsubsection*{Gaussian Zeta?}
+This makes one wonder about the prospects of a Gaussian integer zeta function. In the first place, what is the value of
+\[
+    \sum_{z \in \mathbb{Z}[i], z \ne 0} \frac{1}{z^2}
+?\]
+Wait oh this is definitely not that interesting. Consider viewing the sum over \( \mathbb{Z}[i]/ \mathbb{Z}^\times[i] \), yielding
+\[
+    \sum_{z \in \mathbb{Z}[i]/ \mathbb{Z}^\times[i]} \frac{1}{z^2} + \frac{1}{(-z)^2} + \frac{1}{(iz)^2} + \frac{1}{(-iz)^2} = 0
+,\]
+which, if you're willing to ignore the convergence sticklers out there, generalizes to all exponents which aren't congruent to \( 0 \) modulo \( 4 \). So then what's
+\[
+    \sum_{z \in \mathbb{Z}[i]} \frac{1}{z^4} = \sum_{z \in \mathbb{Z}[i]/ \mathbb{Z}^\times [i]} \frac{4}{z^4}
+?\]
+Numerically, it seems that the sum turns out to be a number slightly bigger than \( \pi \), which is mega weird???? Okay see the other tex file I have for this, but this is essentially a specific case of evaluating the Eisenstein series, which yields \( \varpi^4 / 15 \). Cool.
+
+The computation used to determine this, however, gives us some insights into tools we can use. In particular, we have the same Euler product flavor distributing in the Gaussian integers.
+
+\subsubsection*{Number Theoretic Results?}
+
+I think a very interesting thing to look into would be an extension of Dirichlet's theorem on arithmetic progressions. Is this result reasonable in \( \mathbb{Z}[i] \)? Is it tractable? The classical result uses Dirichlet \( L \)-functions for its proof, which makes me hopeful of something similar in this case.
+
+One think to keep note is a Gaussian integer is prime iff it is one of the inert \( 4n + 3 \) primes or if it splits a \( 4n + 1 \) prime (for example \( 5 = (2 + i)(2 - i) \) so the right hand side has two primes). In general, prime factorizations will look like
+\[
+    z = u(1 + i)^{e_0} p_1^{e_1} \cdots p_k^{e_k}
+.\]
+This will be a fun opportunity to explore the number theoretic stuff that still holds in the Gaussian integers.
+
+\subsubsection*{Concrete Work}
+
+The first thing that we absolutely must do is verify that it forms a group.
+
+The identity is basically the same as usual, so we don't have to worry much
+about this. The main concern, really, lies in inverses and the problem of
+induction that Aaron pointed out, so let's try and work towards that. The first thing that we can point out is that the ring of units is closed under multiplication, so if \( g \) is the inverse of \( f \), it must satisfy
+\[
+    \begin{bmatrix}
+        f(1) & f(-1) & f(-i) & f(i) \\
+        f(-1) & f(1) & f(i) & f(-i) \\
+        f(i) & f(-i) & f(1) & f(-1) \\
+        f(-i) & f(i) & f(-1) & f(1)
+    \end{bmatrix}
+    \begin{bmatrix}
+        g(1) \\
+        g(-1) \\
+        g(i) \\
+        g(-i)
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        1 \\
+        0 \\
+        0 \\
+        0
+    \end{bmatrix}
+,\]
+so we must have the determinant of that matrix nonzero (wait do we? what if there are multiple solutions?).
+
+An interesting implication for this is that they can't be all equal. This, for example, rules out the complex Mobius function to be \( 1 \) for all units.
+
+Also interestingly, if \( f \) preserves conjugates, the matrix is Hermitian.
+
+Actually I think the best option is to take \( f(1) = 1 \) and \( f(-1) = f(i) = f(-i) = 0 \). This causes all but the first quadrant to vanish, which I guess is fine. 
+
+Wait one thing to be scared of is like. What happens with \( 2 = -i(1 + i)^2 \)?
+
+Wait no I've done some thinking and the other three quadrants do not vanish at all. AAAA I wish I did this in a more organized way. I think it'll all come together once I start blogging and stuff. Maybe I should just start right now.
+
+\end{document}

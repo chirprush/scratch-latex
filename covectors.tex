@@ -1,0 +1,50 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Vectors and Covectors}
+
+Covectors lie in the set of concepts that are both widely used in higher level
+math/physics and hard to motivate fully due to abstraction. There are a lot of
+videos and articles online that claim to give a good motivation for their
+purpose, but I've always found they fell short for me. They probably do help
+other people, just not me.
+
+I do not proclaim to have ``the'' explanation for covectors, but I do leave
+this as a place to note down some particularly clarifying notes and
+explanations.
+
+Suppose we have a vector space \( V \) with an inner product \( \langle \cdot, \cdot \rangle \). We denote the dual space of covectors by \( V^* \).
+
+The first thing that we need to internalize is that the geometric intuition for
+a covector (this is more apparent when looking at a finite dimensional space):
+covectors are objects that measure vectors. If you want to be boring about it,
+one can argue that this is just a sugar-ed way of saying that covectors are
+linear functions from the space \( \operatorname{Hom}(V, \R) \).
+
+The biggest demotivator for me when initially looking at covectors is that, by
+and large, they seem trivial: for \( V \) finite dimensional, \( V \cong V^*
+\). That being said, one has to accept that there is some semantic and
+connotative difference in separating the two even in this case. One space has
+the measuring objects and the other space has the objects that get measured.
+Somewhat conflictingly, one also has to acknowledge that there is very high
+interoperability between them in that every covector \( \alpha \) can be
+identified with some vector \( u \) so that \( \alpha = v \mapsto \langle u, v
+\rangle \).
+
+In the case of infinite dimensional vector spaces, this gets a little more
+interesting, and there is no longer a natural correspondence between the primal
+and dual spaces. For example, consider the vector space of integrable functions \( f : [0, 1] \to \R \). To this space, we will give the inner product
+\[
+    \langle f, g \rangle = \int_0^1 f(x) g(x) \, dx
+.\]
+One can verify that, indeed, I can create a covector by taking a function \( g
+\) and constructing \( f \mapsto \langle f, g \rangle \). However, this doesn't
+account for all possible covectors, unlike the finite dimensional case.
+Consider a covector like \( f \mapsto f(0) \)! Of course, one could interpret
+this as the inner product of \( f \) with the Dirac delta, but the Dirac delta
+isn't really a function. Thus, we've developed the idea of a functional.
+
+\end{document}

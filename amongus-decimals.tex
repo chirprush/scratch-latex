@@ -1,0 +1,87 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{The Patterns Among Us}
+
+\subsection*{Notes}
+\begin{itemize}
+    \item We call a number that is equidistributed in a base \( b \) to be \textit{normal} in base \( b \).
+    \item Numbers that are normal for every base are called \textit{absolutely normal}
+    \item Although empirically it seems to hold, it is actually not known (in the sense that we think they are normal but haven't yet proven) whether common transcendental and even non-transcendental irrationals are normal (examples including \( \pi, e, \sqrt{2} \))
+\end{itemize}
+
+\newpage
+
+\subsection*{A BBP-like Formula for \( \pi \)}
+
+I wish to understand formulas in similar style to the BBP formula (and the very
+related spigot algorithm), so let's try to find a similar formula for \( \pi \).
+
+We'll start with the standard Leibniz formula:
+\[
+    \pi = 4 \sum_{n = 0}^{\infty} \frac{(-1)^n}{2n + 1}
+.\]
+Applying Euler's series acceleration transformation yields
+\begin{align*}
+    \pi &= 4 \sum_{n = 0}^{\infty} \frac{(-1)^n}{2^{n + 1}} \sum_{k = 0}^{n} \binom{n}{k} \frac{(-1)^k}{2(n - k) + 1} \\
+    &= \sum_{n = 0}^{\infty} \frac{(-1)^n}{2^{n - 1}} \sum_{k = 0}^{n} \binom{n}{k} \frac{(-1)^{n - k}}{2k + 1} \\
+    &= \sum_{n = 0}^{\infty} \frac{(-1)^n}{2^{n - 1}} \int_0^1 (-1 + x^2)^n \, dx \\
+    &= \sum_{n = 0}^{\infty} \frac{1}{2^{n - 1}} \int_{0}^{1} (1 - x^2)^n \, dx \\
+    &= \sum_{n = 0}^{\infty} \frac{1}{2^{n - 1}} \cdot \frac{2^{2n}}{(2n + 1) \binom{2n}{n}} \\
+    &= \sum_{n = 0}^{\infty} \frac{2^{n + 1}}{(2n + 1)\binom{2n}{n}}
+.\end{align*}
+What!
+
+You might be able to show this another way with the Bessel function of the first kind.
+
+Yeah this particular approach doesn't look great I'm not gonna lie.
+
+\newpage
+
+\section*{Spigot-ing All Around}
+
+While the previous formula isn't entirely problematic, it's a little bit
+awkward to use a spigot type algorithm for. I'd like something a little bit
+more easy to work with (especially since this is my first time trying to do
+something like this).
+
+Let's formalize what I want really want in a sequence:
+
+\begin{blackbox}
+    \begin{definition}
+        Call a rational sequence \( (a_n)_{n = 1}^\infty \) \textit{interesting} if
+        \begin{enumerate}
+            \item The series
+                \[
+                    \sum_{n = 1}^{\infty} \frac{a_n}{2^n}
+                \]
+                converges to an irrational \( \alpha \).
+            \item The series falls off\footnote{Just like me} sufficiently
+                quickly. That is to say, there is a function \( N(r) \) such
+                that for every \( d \ge 0 \),
+                \[
+                    \sum_{n = N(r)}^{\infty} \frac{a_{n + d}}{2^{n}} \le 2^{-r}
+                ,\]
+                with \( N(r) = o(r) \).
+        \end{enumerate}
+    \end{definition}
+\end{blackbox}
+
+We state without proof that the family of sequences \( a_n = n^{-k} \) is
+interesting for positive integer \( k \). In fact, taking \( a_n = 1/n \)
+yields \( \alpha = \log 2 \), which should be a pretty nice to work with
+example. These sums are deeply related to the Riemann zeta function, and thus
+among us has deep connections with analytic number theory.
+
+As with many digit finding algorithms, we'll leverage multiplying by powers of
+bases and modular arithmetic. I want to find a way to get not only one digit at
+a time but rather all \( n \) digits in like \( O(n \log n) \) time (probably not possible lmao). If it
+takes \( O(n^2) \) time then we're hardly going to be able to compute much.
+
+Okay but consider that it's \( O(n^2) \) with a very low constant trust I can
+delulu my way to a lower time complexity. Also wait I feel like if you do wanna go down the arbitrary precision route with rational prefix sums then you can do some grouping and then there's maybe some nontrivial improvement.
+
+\end{document}

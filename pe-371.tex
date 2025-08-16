@@ -1,0 +1,27 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 371}
+
+\begin{sidebox}
+    \begin{problem}
+        Randomly sample license plate strings of the form \( \circ \circ \circ - \star \star \star \) (where each \( \circ \) can be any letter and each \( \star \) any digit), and place them in a set \( S \) until there exists a pair of strings such that their numerical components add up to \( 1000 \). What is the expected value of \( |S| \)?
+    \end{problem}
+\end{sidebox}
+
+\begin{solution}
+    We shall first apply the definition of expected value:
+    \[
+        \E (|S|) = \sum_{n = 2}^{\infty} n \Pr(|S| = n) = \sum_{n = 2}^{500 \cdot 26^3 + 1} \frac{n}{\binom{260^3}{n}} f(n)
+    ,\]
+    where \( f(n) \) represents the number of ways to produce a set of \( n \) license plate strings such that there is only one such pair that has their numerical components sum to \( 1000 \). This transforms our view into a combinatorics problem. After a little bit of thinking, we arrive at the following claim:
+
+    \begin{claim}
+        There are 
+    \end{claim}
+\end{solution}
+
+\end{document}

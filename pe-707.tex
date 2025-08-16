@@ -1,0 +1,68 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 707}
+
+\begin{blackbox}
+    \begin{problem}
+        Consider a \( w \) by \( h \) rectangular grid of cells that are either on or off.
+        A move consists of picking a cell and toggling the state of it and all
+        other cells that share an edge. Let a \textit{solvable} state be a
+        starting board state for which a sequence of some moves will turn all
+        cells off. Let \( F(w, h) \) denote the number of solvable states for a
+        \( w \) by \( h \) grid. Further, define \( S(w, n) \) by
+        \[
+            S(w, n) := \sum_{k = 1}^n F(w, f_k)
+        ,\]
+    where \( f_k \) represents the Fibonacci numbers.
+
+    \vspace{0.3cm}
+
+    Determine \( S(199, 199) \bmod{10^9 + 7} \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    We may biject each state to a vector in \( \F^{wh}_2 \) by listing out the
+    states of each cell from left to right moving downwards. Consider the \( w
+    \) by \( h \) grid as a graph and let the adjacency matrix be \( A(w, h)
+    \). Then clearly, \( f(w, h) := \log_2 F(w,h) = \rank A(w, h) \).
+
+    \begin{claim}
+        For \( w > 2 \), \( f(w, 1) = w \).
+    \end{claim}
+
+    \begin{proof}
+        We use a proof by induction. Clearly, this is true for \( w = 3 \), as we can row reduce to get the following matrix with three pivots:
+        \[
+            \begin{bmatrix}
+                1 & 1 & 0 \\
+                1 & 1 & 1 \\
+                0 & 1 & 1
+            \end{bmatrix} \sim
+            \begin{bmatrix}
+                1 & 0 & 0 \\
+                0 & 0 & 1 \\
+                0 & 1 & 0
+            \end{bmatrix}
+        .\]
+
+        Now, suppose \( f(w - 1, 1) = w - 1 \). We shall prove that \( f(w, 1) = w \). Consider the following partition of \( A(w, 1) \):
+        \[
+            A(w, 1) = \begin{bmatrix}
+                A(w - 1, 1) & b \\
+                b^T & 1
+            \end{bmatrix}
+        ,\]
+        where \( b \) is a \( w - 1 \times 1 \) vector of \( 0 \)'s except for
+        the last entry, which is \( 1 \).
+    \end{proof}
+
+    % Ah wait my bad it's w - [w mod 3 == 2]. Also I'm not even sure my later
+    % matrix argument works so just put this back into the bag as per usual sigh.
+\end{solution}
+
+\end{document}

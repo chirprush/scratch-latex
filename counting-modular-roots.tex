@@ -1,0 +1,45 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Counting Roots of Polynomials Modulo \( n \)}
+
+The question at the core of this mini-article is rather simple to state:
+
+\begin{blackbox}
+    \begin{question}
+        What can we say about the number of solutions to \( f(x) \equiv 0 \pmod{n} \), where \( f(x) \) is an integer-coefficient polynomial?
+    \end{question}
+\end{blackbox}
+
+This is a rather natural question, so let's explore! For convenience, we'll denote the number of roots of \( f(x) \) modulo \( n \) to be \( N_f(n) \).
+
+The first natural simplification follows from prime factorization. For \( n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k} \), \( f(x) \equiv 0 \pmod{n} \) iff \( f(x) \equiv 0 \pmod{p_i^{e_i}} \) for every \( 1 \le i \le k \). By CRT, this immediately implies that
+\[
+    N_f(n) = \prod_{i = 1}^k N_{f}(p_i^{e_i})
+.\]
+This is merely a very long winded way of saying that it suffices to count the
+roots modulo prime powers.
+
+Of course, the general behavior of \( N_f(p^k) \) for an arbitrary \( f \) is
+indeed hard to predict, but there is a decent bit (likely more than what I'll
+write here) that we can still say in terms of \textit{bounds on} \( N_f(p^k)
+\). In particular, take \( f \) modulo \( p \). Since \( \mathbb{Z}/p \mathbb{Z} \)
+has no zero divisors, \( N_f(p) \le \deg f \). Using Hensel's lemma, we can
+then lift this in some sense to higher prime power moduli, but this depends
+slightly on the behavior of \( f \). Specifically, for a root \( r \):
+\begin{itemize}
+    \item If \( f'(r) \equiv f(r) \equiv 0 \), then we can lift \( r \) to \( p \) solutions in \( p^2 \).
+    \item \( f'(r) \not\equiv 0 \), then \( r \) lifts uniquely.
+\end{itemize}
+The most well behaved solution would then be a polynomial such that we never
+run into the first case. In fact, we can find polynomials that never run into
+the first case for all primes \( p \). That is, we can find polynomials \( f(x)
+\) that do not have a repeated root modulo any prime. Take, for example, \(
+f(x) = (x - a)(x - a + 1) \) for any integer \( a \).
+
+I suppose this essentially describes the behavior as generally as possible.
+
+\end{document}

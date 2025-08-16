@@ -1,0 +1,30 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Codeforces Problem 1992G}
+
+\begin{sidebox}
+    \begin{problem}
+        Denote \( [n] := \{1, 2, \ldots, n \} \). Find the value of
+        \[
+            \sum_{b \subseteq [n]} \textsf{MEX} (b, |b| + 1)
+        ,\]
+        where \( \textsf{MEX}(a, k) \) is the \( k \)th strictly positive minimum excluded value from \( a \).
+    \end{problem}
+\end{sidebox}
+
+\begin{solution}
+    Let \( \textsf{dp}[i][j] \) denote the number of sets \( b \subseteq [n] \) such that \( |b| = i \) and \( j \) is the \( (i + 1) \)th minimum excluded value. Then clearly our answer is
+    \[
+        \sum_{i = 0}^{n} \sum_{j = i + 1}^{2i + 1} j \cdot \textsf{dp}[i][j] 
+    .\]
+    To determine a closed form expression for \( \textsf{dp}[i][j] \), we shall further consider going casewise on the number of elements smaller than \( j \) contained in \( b \). That is,
+    \[
+        \textsf{dp}[i][j] = \sum_{k = 0}^{\min(n, j - 1)} f(i, j, k)
+    .\]
+\end{solution}
+
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\newcommand{\Id}{\ensuremath{\operatorname{Id}}}
+
+\begin{document}
+
+\section*{Generalizing Dirichlet's Argument}
+
+Take numbers \( a \) and \( d \) that don't share any common factor.
+
+I'm not sure when exactly I learned of it, but Dirichlet's theorem on
+arithmetic progressions always interested me, even from a young age when I had
+very little experience doing mathematics. A very natural reaction to seeing the
+statement is:
+
+\textit{How in the world would someone prove something like that?}
+
+And indeed, I thought the exact same thing when I was a kid! It's hard to even
+initially intuit why this might be true and where one would even start. Make no
+mistake, this was hard even for mathematicians in history, and it took the
+introduction of analytic methods into number theory for it to be possible.
+
+% Lead into me wanting to generalize it for the Gaussian integers (different
+% number systems) which is how we're here now
+
+% As with many things in math, trying to prove this result lead me through a lot
+% more math than I even thought would be relevant. That's one of the reasons
+% why documenting this in an article is really helpful from an organizational
+% stance, and hopefully also a fun deep dive for the reader.
+
+% ^ This can definitely be improved I'm just chatgpt yapping right here I hate that
+
+This also works dual with our continuation of the Convolution Canonicity
+series. In the last article, 
+
+% Maybe improve this introduction bro idk how to sell it
+
+\subsection*{A Quick Overview of a Classical Proof}
+
+
+% Yada yada yada I need to port the rest from my home laptop when I have time
+
+% Article Layout
+
+% - Introduce Dirichlet's theorem on arithmetic progressions and how it's super cool
+% - Lead into other perspective of convolution canonicity in that (instead of
+%   generalizing the output field) we are generalizing the input ring. Instead
+%   of looking at the group theoretic properties, we're now going to look at
+%   the analytic properties of these functions (since C is a really good output
+%   domain for analysis) (also Dirichlet series only make sense this way)
+% - State that we are going to use this knowledge in order to try and
+%   generalize Dirichlet convolution to other number fields
+
+% 0. Dirichlet's argument
+% - Go over Dirichlet's argument for arithmetic progressions (or some similar
+%   and simple argument I should probably explore this more)
+% - I mean yeah that's basically it bro
+% - Try to make it inviting
+
+% 1. What do I mean by a number field
+% - Briefly review some algebraic number theory (maybe give some diagrams I'll
+%   have to figure out something that looks good. In particular, go over number
+%   fields and their rings of integers that lead to other number systems
+% - Go over norms
+% - Go over ideals (this is the big one, I need to motivate looking at ideals
+%   as opposed to looking at numbers) (also go over quotienting probably)
+% - Go over primality
+% - Go over factorization
+
+% With all of this background, we can roughly state what we want the
+% generalized result to be
+
+% 2. Generalized notions of Dirichlet's argument
+% - With the foundation suitably laid out, we can now construct things like
+%   arithmetic functions, L-series, and the zeta function for arbitrary rings
+%   of integers
+% - The main problem now becomes finding a way to show that the sum of the
+%   reciprocal norms of all nonzero ideals diverges (maybe it's easier to
+%   control some subset and show that it diverges?). This might be difficult in
+%   general, but I can definitely at least show it holds for the Gaussian
+%   integers
+% - We also technically need to show that zeta(s) converges for Re(s) > 1. From
+%   this, we can show the infinitude of the primes by showing the sum of the
+%   reciprocal of the norms of the primes diverges
+% - After this, we can derive a pretty suitable notion of characters just by
+%   taking the isomorphism between R/I and Z/N(I)Z so it's just that character
+%   group
+% - Potentially the hardest part is showing that L(s, chi) doesn't disappear
+%   for the nontrivial characters. I'm pretty sure this is difficult even in
+%   the natural number case so showing it's true for an arbitrary ring of
+%   integers may be slightly difficult. If all does not go well, we're going to
+%   default to just showing this for the Gaussian integers and maybe even the
+%   Eisenstein integers (perhaps choosing a domain that behaves less well would
+%   also be good motivation that it generalizes)
+% - I think these are the only tools we entirely need to then verify that a
+%   good filtering argument works
+
+% Conclusion.
+% - I wonder where else we can go with this
+% - There might be a way to utilize some of this theory in generalizing other
+%   number theoretic arguments which might be an interesting future thing to
+%   look at.
+% - Interpretations of results (mention MO post and how I'm goofy)
+% - Mention how all of this started just from looking at convolutions (and then
+%   a certain Eisenstein series that looked interesting) and then evolved into
+%   me understanding ring theory so much better (especially the usage of
+%   ideals)
+
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{ARML 2009}
+
+\subsection*{Team Round}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( N \) be a six-digit number formed by an arrangement fo the
+        digits \( 1, 2, 3, 3, 4, 5 \). Compute the smallest value of \( N \)
+        that is divisble by \( 264 \).
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}
+    Since \( 264 = 2^3 \cdot 3 \cdot 11 \), it suffies to check each prime
+    factor. Let \( N = \overline{abcdef} \) so that we must have
+    \begin{align*}
+        d + e + f &\equiv 0 \pmod{8}, \\
+        a + c + e &\equiv b + d + f \pmod{11}
+    \end{align*}
+\end{solution}
+
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Project Euler: Problem 423}
+
+\begin{sidebox}
+    \begin{problem}
+        Suppose a \( 6 \)-sided dice is rolled \( n \) times to give a sequence \( a \). Let \( c(a) \) denote the number of consecutive same-value pairs in \( a \), and let \( C(n) \) denote the number of length \( n \) sequences \( a \) such that \( c(a) \le \pi(n) \) (the prime counting function). Finally, let
+        \[
+            S(L) = \sum_{n = 1}^{L} C(n)
+        .\]
+        Find \( S(5 \cdot 10^7) \bmod{10^9 + 7} \).
+    \end{problem}
+\end{sidebox}
+
+\begin{solution}
+    Our first order of business will be to understand the \( C(n) \) term better. In particular, since it is a sum over cases of \( c(a) \), we are motivated to calculate the number of length \( n \) sequences \( a \) such that \( c(a) = k \) for each \( k \) in the range of \( 0 \) to \( n - 1 \). In particular, let \( f(n, k) \) denote the number of length \( n \) sequences such that there are \( k \) consecutive same-value pairs. We then have the following recurrence and initial condition:
+    \begin{align*}
+        f(n, k) &= 5f(n - 1, k) + f(n - 1, k - 1), \\
+        f(1, 0) &= 6
+    ,\end{align*}
+    where the first term appears because we have the choice of five numbers that differ from the last roll, keeping the number of consecutive same-value pairs the same, or alternatively we can choose the previous roll to repeat, increasing the number of consecutive same-value pairs by one.
+
+    In order to tackle this recurrence and find explicit values for \( f(n, k) \), we'll use generating functions. Specifically, let
+    \[
+        F_n (x) = \sum_{k = 0}^{n - 1} f(n, k) x^k
+    .\]
+    Then our work above tells us that
+    \begin{align*}
+        F_n(x) &= 5 F_{n - 1}(x) + x F_{n-1}(x) = (x + 5) F_{n-1}(x), \\
+        F_1(x) &= 6
+    .\end{align*}
+    This tells us that \( F_n(x) = 6(x+5)^{n-1} \), by which we can use the binomial theorem to readily obtain
+    \[
+        f(n, k) = 6 \binom{n - 1}{k} 5^{n - 1 - k} 
+    .\]
+    Indeed, this is in line with our intuition, as if we plug in \( x = 1 \) to any \( F_n \), we get \( 6^n \), the total number of dice roll sequences.
+
+    Knowing this and the fact that
+    \[
+        C(n) = \sum_{k = 0}^{\pi(n)}  f(n,k)
+    ,\]
+    we can rewrite \( S(L) \) to be
+    \[
+        S(L) = 6 \sum_{n = 1}^{L} \sum_{k = 0}^{\pi(n)} \binom{n - 1}{k} 5^{n - 1 - k}
+    .\]
+    This is a double sum, however, and it would still take roughly \( O(L^2 / \log{L}) \) time to calculate, which is no good. Since the current order of summation is too slow for us, we are then motivated to swap the order and utilize some sort of binomial sum identity. Looking at the power of \( 5 \) in the summation though, we see a problem: it involves both summation variables. We want to isolate the binomial coefficient inside a single sum to use some identity, so we want the power of \( 5 \) to only be in one variable, namely \( k \). To fix this, we shall reindex, sending \( k \mapsto n - 1 - k \).
+\end{solution}
+
+\end{document}

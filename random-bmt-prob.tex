@@ -1,0 +1,19 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+**Question 4.5.** Find the minimal polynomial $\sqrt{2} + \sqrt{3}$ over the rational $\mathbb{Q}$, and prove that this polynomial is indeed minimal.
+
+**Solution.** We claim that the minimal polynomial is
+$$P(x) := (x - (\sqrt{2} + \sqrt{3}))(x - (\sqrt{2} - \sqrt{3}))(x - (-\sqrt{2} + \sqrt{3}))(x - (-\sqrt{2} - \sqrt{3})) = x^4 - 10x^2 + 1.$$
+By way of contradiction, suppose the minimal polynomial is not $P(x)$. Then the minimal polynomial would have to divide $P(x)$ since $P(\sqrt{2} + \sqrt{3}) = 0$. We can now disprove the existence of a polynomial divisor of degree one, two, or three with rational coefficients.
+
+1. Of course, any degree one polynomial with this root cannot have rational coefficients.
+
+2. A degree two polynomial that divides $P(x)$ must also have the root $\sqrt{2} - \sqrt{3}$ in order for the product term to be rational, but this makes the sum term $2 \sqrt{2}$, so Vieta's tells us we cannot have a degree two polynomial with rational coefficients.
+
+3. Notice that in order for the sum term to be rational it must be $0$. However, any sum consisting of an odd amount of terms that are either $-1$ or $1$ cannot add to $0$, so the coefficients in front of $\sqrt{2}$ and $\sqrt{3}$ are nonzero, meaning the polynomial cannot have rational coefficients.
+
+\end{document}

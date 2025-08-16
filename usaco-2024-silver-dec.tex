@@ -1,0 +1,46 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{USACO Silver December 2024 Problems Pls Pls}
+
+\subsection*{Problem 1}
+
+\begin{itemize}
+    \item Okay it feels like something nim like
+    \item It feels very important that \( N \) is even ooooo.
+    \item Wait wait surely the sum doesn't change right
+    \item Like if there are \( 2K \) cakes then Bessie gets \( K + 1 \) cakes and Elsie gets \( K - 1 \) cakes. So Elsie chooses the maximum exterior score maybe?
+    \item HOLY CRAP I COOKED
+\end{itemize}
+
+\subsection*{Problem 2}
+
+\begin{itemize}
+    \item Okay the trees aren't moving and groving so
+    \item For each tree, we can quickly figure out which interval it's in surely
+    \item Can we even go casewise on removing each tree? Like is there interference between things? Maybe greedy (trees contained in the least amount of intervals are better) is the most optimal then surely
+    \item Is there graphs? Okay maybe not
+    \item I believe in the greedy strategy so I think the main component of the problem is to find a fast way of identifying each tree with the intervals it's contained between (and how many).
+    \item This is actually not as trivial as I thought because like in a worst case you could surely have \( NK \) things to keep track of.
+    \item Okay surely sort the positions first. Surely the solution has to be a bit simple.
+    \item Binary search? With binary search I can easily count the number of trees in an interval right. So then for each tree I count the number of intervals it's in and then I iterate based on the trees being contained in the least number of intervals. If I can remove the tree and still have the interval conditoins be satisfied, remove the tree, otherwise don't.
+    \item So now it suffices to determine quickly (in sublinear time?) whether or not all the interval conditions are satisfied even with removal.
+\end{itemize}
+
+Okay let's move onto the third problem for now I feel like I'm wasting time
+
+\subsection*{Problem 3}
+
+\begin{itemize}
+    \item Okay so the number of unusable cells is clearly just the number of cells that are in a cycle <- or that lead into a cycle oopsie.
+    \item For the ? cells, can we always make them usable? No consider a cell surrounded by cycles uhhhhh
+    \item Okay so then it's like floodfill/DFS or something. If a have a cell \( a \) and it has a path to \( b \) and \( b \) is good, then \( a \) is good. If there is no such path then it has to be bad.
+    \item After each day, we change only one cell, so it should be okay to update the cells that are not good -> we could in theory have to rerun DFS maybe maybe? like yeah but surely that's negligible no?
+    \item Implementation seems a little interesting but this is very doable
+    \item Erm okay maybe it's definitely not as doable as I thought
+\end{itemize}
+
+\end{document}

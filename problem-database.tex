@@ -1,0 +1,25 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Problem Database}
+
+I really want to code a database for the problems I solve. This is probably
+similar to what Evan Chen has. Before I create this database, though, I want
+to plan out what I actually want from it:
+\begin{itemize}
+    \item Obviously, I want to store problems and solutions that I have. That
+        is, for every problem I have worked on, I want to be able to store a
+        LaTeX file with the problem statement and potentially a solution.
+    \item I want to be able to tag problems.
+    \item I want to be able to query problems by tags.
+    \item I want to be able to add problems and view the status of problems in
+        a very ergonomic manner.
+    \item I want the experience to be seamless.
+\end{itemize}
+
+There are some questions we have to consider, though. How do we store any of this? A file system with a master json file? Should the attached contest be a tag or something more hardcoded (I think the latter)?
+
+\end{document}

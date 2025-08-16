@@ -1,0 +1,62 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Commuting Matrices}
+
+Okay so I absolutely don't like the article I wrote on commuting matrices.
+While what I said was (probably) technically correct, it didn't really achieve
+the spirit of what I was working toward, so we're revisiting it and just trying
+to make observations until we can get somewhere.
+
+\begin{blackbox}
+    \begin{problem}
+        If [invertible] \( n \times n \) matrices \( A, B \) commute, must one be a polynomial in the other?
+    \end{problem}
+\end{blackbox}
+
+I suppose one must qualify what field we're considering, so for now we'll take real values.
+
+\begin{observation}
+    If \( A, B \) commute then for polynomials \( P, Q \), \( P(A) \) commutes with \( Q(B) \).
+\end{observation}
+
+\begin{observation}
+    Maybe something to do with Jordan canonical forms? Let's verify whether or not this even holds for matrices over finite fields.
+\end{observation}
+
+\begin{observation}
+    You can bash out the equivalence of the two (commutativity and writing in the form of a polynomial) for \( 2 \times 2 \) all matrices I'm pretty sure.
+\end{observation}
+
+Wait okay I've just had a big moment of inspiration. Firstly, let's consider power series divergence. It is well known that for matrices \( A \) with \( |\det A| < 1  \)
+\[
+    \sum_{n = 0}^{\infty} A^n = (I-A)^{-1}
+.\]
+So our question will be: do \( (I - A)^{-1} \) and \( A \) still commute even if \( |\det A| \ge 1 \)?
+
+If they do commute, we can very easily test for whether one can be written as a polynomial of the other or not. If they are able to be written as a polynomial of each other, what does this mean for applying Cayley-Hamilton on the power series?
+
+Aha they do seem to commute. Wait okay I feel like I'm onto something profound (refer to notes pdf for more but what the)
+
+Another thing to consider: matrices are stupid. This question is really asking
+about polynomials in general linear transformations/operators, which gives us far more generality
+(and thus a more narrow focus) to work with.
+
+For example, does Cayley-Hamilton hold for linear transformations? The answer is \href{https://math.stackexchange.com/questions/3696442/on-the-cayley-hamilton-theorem}{yes for finite linear transformations} and \href{https://en.wikipedia.org/wiki/Functional_determinant}{hmmmmmmm for infinite linear transformations}. Like bro what commutes with differentiation? Integration I suppose. By this \href{https://www.jstor.org/stable/2317266}{paper}, Convolution with some function seems to commute with differentiation. Very interesting.
+
+If \( A \) is invertible \( A^{-1} \) and \( A \) commute. But I suppose this definitely gives us a polynomial because of Cayley-Hamilton. The same goes for arbitrary integer negative powers of \( A \). I don't really know what to say for fractional powers hmmmmm.
+
+Denote \( A \sim B \) to mean that \( A, B \) commute. Is it true that \( A \sim C \) and \( B \sim C \) imply \( A \sim B \)? Okay it turns out the answer is no in general. After all, if we take \( B = I \) and force \( A \) and \( C \) not to commute then we get a counterexample. I emphasize that this does \textbf{not} answer our question in the negative. Yes, if \( A \) is a polynomial in \( B \) and \( C \) is a polynomial in \( B \) then \( A \sim B \), but we only mandate that one should be a polynomial in the other. It could be the case that \( B \) is a polynomial in \( A \) and \( C \), and of course we don't complain that they fail to commute in general.
+
+Hmmm there also seems to be some sort of merit in a vector space approach. More specifically, let \( \mathcal{P}(A), \mathcal{C}(A) \) respectively be the vector spaces of polynomials in \( A \) and matrices that commute with \( A \) (yes they form vector spaces!). Clearly then \( \mathcal{P}(A) \) is a subspace of \( \mathcal{C}(A) \). These two vector spaces coincide precisely when their dimension is equal. The dimension of \( \mathcal{P}(A) \) is quite easy to understand: it is the degree of the minimal polynomial of \( A \) (and by Cayley-Hamilton, it must be \( \le n \)). The dimension of \( \mathcal{C}(A) \) is a bit harder to control.
+
+There are some complications to this though. We're still not considering the symmetry of the problem. For example, if I take \( A = I \) then clearly \( \dim \mathcal{C}(A) > \dim \mathcal{P}(A) \), but this does not disprove that \( I \) can't be written as a polynomial in \( B \). In fact, if we take \( A = B = I \), it might not even help to look at when the vector spaces coincide.
+
+Okay I actually updated the article because I've just realized how sharp having distinct eigenvalues is.
+
+Now the only interesting paths from here are the weird analytic continuation thing above and infinite dimensional linear transformations.
+
+\end{document}

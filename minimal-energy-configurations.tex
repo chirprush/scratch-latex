@@ -1,0 +1,30 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Modified Minimal Energy Configurations}
+
+This is probably going to end up being some incomplete remarks on (an extension
+of?) minimal energy configurations, the exigence being that I want to apply
+some of the theory for M3 tomorrow (although I'm not sure how feasible this is,
+and I don't even know the prompt). I will first give the real-life context
+before stripping all of it away to just focus on the core mathematical aspect.
+
+Consider a situation in which you are tasked with designing a new, robust power
+grid at a state level. In particular, you must place energy sources around the
+state in the most efficient manner (offering universal coverage but certainly
+highly populated areas should receive more).\footnote{I realize that this is in
+no way specific, but I don't have a concrete grasp on what I think the problem
+will be either.}
+
+As promised, we will model this more formally. Consider some bounded \( U \subset \R^n \) and define a symmetric function \( f \colon U \times U \to \R \) called the \textit{potential} and a function \( g \colon U \to \R^+ \) called the \textit{score}. For a configuration of \( n \) points \( \{ \vec{x}_1, \vec{x}_2, \ldots, \vec{x}_n \} \subset U \), we define the \textit{configuration energy} \( \mathcal{E} \) to be
+\[
+    \mathcal{E} := \sum_{i} \left( \frac{1}{2} \sum_{j \ne i} f(\vec{x}_i, \vec{x}_j) \right) - g(\vec{x}_i)
+.\]
+For specific choices of \( f \) and \( g \), we wish to minimize \( \mathcal{E} \). We can likely do so by first randomizing the values of each \( \vec{x}_i \) uniformly in \( U \) and then performing gradient descent to try minimizing the energy. With multiple randomizations, we have a good chance of hitting the (or close to the) global minimum. We note that this method is also probably valid when \( U \) has a discrete lattice structure as well.
+
+In the context of our original problem, the score function can be put proportional to population/population density, thus incentivizing access for more people. The potential can be a repulsive one that ensures the energy sources aren't too close to eachother (thus making their placement partly redundant).
+
+\end{document}

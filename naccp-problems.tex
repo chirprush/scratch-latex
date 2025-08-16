@@ -1,0 +1,346 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+
+\usepackage{amsthm, amsmath, amssymb} 
+% IT'S WELL KNOWN THEORY
+% Jason LMAO yeahhhhhhh that's so real tbh okay new section name just dropped yo nice nice
+% TRUST they'll be like mega team round problems ok i'll work on more sprint problems... you got team round done... ok ok I renamed team round to monster round LMAO better much better wait lowkey i just came up wiht a kinda fire idea hm hold on  wait lowkey i just realized yeah true make the number like reallllly big we can make it harder or easier by like adding more numbers yea yea yea
+% isnt problem 1 like much much easier to solve just by hand instead of through acomputer 
+% like we will give $50 to someone who can solve that's crazy them trust PRIMITIVE ROOT SIEVE BRO???? "IT IS WELL KNOWN THAT" THINK ABT OUR MARKET HERE BRO THAT SHOULD NOT BE OUR OWNLY MARKET
+\theoremstyle{definition}
+\newtheorem*{problem}{Problem}
+\newtheorem*{solution}{Solution}
+\newtheorem*{remark}{Remark}
+
+\newtcolorbox{blackbox}{colback=white, boxrule=0.7pt, colframe=black, sharp corners}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\renewcommand{\baselinestretch}{1.0}
+
+\begin{document}
+
+\section*{NACCP Sprint Round Problems}
+
+\begin{blackbox}
+    \begin{problem}
+        Find the base \( b \ge 7 \) such that \( 750_b \) is closest to Andrew's true SAT score (\( 1590 \)).
+    \end{problem}
+\end{blackbox}
+
+Simple binary search. We can make this problem easier or harder depending on what we need.
+
+\begin{blackbox}
+    \begin{problem}
+        Call a positive integer \( n \) \textit{truant} if
+        \[
+            \frac{\operatorname{lcm} ((n-1)!, n )}{(n-1)!} > 1 
+        .\]
+        Determine the number of truant integers in \( \{1, 2, \ldots, 50 \} \).
+    \end{problem}
+\end{blackbox}
+
+In the above problem, it turns out that \( n \) is truant iff \( n = 4 \) or \( n \) is prime.
+
+\begin{blackbox}
+    \begin{problem}
+        Eddie is dilly dallying around NASH when he suddenly happens upon the control room for the lights! The room contains \( 1434 \) buttons each labeled \( 1 \) through \( 1434 \), and there are \( 1434 \) labeled lights around the school too. Pressing the \( i \)th button in the control room toggles all lights across the school that have a label that is a multiple of \( i \).
+
+        \vspace{0.3cm}
+        
+        Feeling a little bit silly, Eddie decides to play the following game: For each \( i \) in \( 1 \) to \( 1434 \), Eddie will flip a biased coin to determine whether or not he'll press the \( i \)th button. Eddie has a probability of \( p = 1/3 \) of pressing the \( i \)th button and a probability of \( 1 - p = 2/3 \) of not pressing it. Assuming all lights in NASH are off to start, what is the expected value of the number of lights on at NASH after Eddie's lollygagging finishes?
+    \end{problem}
+\end{blackbox}
+
+By linearity of expectation, the answer is equivalent to
+\[
+    E(\text{lights}) = \sum_{n = 1}^{1434} P(\text{light } n \text{ is on})
+.\]
+The probability that the \( n \)th light is turned on depends solely on how many buttons that are a factor of \( n \) are flipped. In particular, if Eddie presses an odd number of factors of \( n \), the light will be on, and if he presses an even number of factors, the light will be off. Thus we can calculate the number of divisors \( \tau(n) \) so that the probability the light is on is the probability that we choose an odd number of divisors:
+\[
+    P(\text{light } n \text{ is on}) = \sum_{i \text{ odd}} \binom{\tau(n)}{i} p^i (1 - p)^{\tau(n) - i} 
+.\]
+This yields an \( O(n^2) \) algorithm.
+
+\begin{blackbox}
+    \begin{problem}
+        \textit{``Stand proud; you are strong.''}
+    
+        Alayna is collecting Gojo figures to create another unholy shrine. Currently, she has \( 20 \) indistinguishable Gojo figures and a ritual circle with \( 20 \) open spots equally spaced along the circumference. Alayna calls a ritual circle configuration \textit{proud} if she can place some (not necessarily all) of the Gojo figures onto the empty shrine spots such that the center of mass of the figures is the center of the circle. How many \textit{proud} arrangements can Alayna create?
+    \end{problem}
+\end{blackbox}
+
+Wait we might need to add a diagram and also clarify that rotations of proud configurations are considered distinct.
+
+We can model the problem using the \( 20 \)th roots of unity, and it suffices to consider all subset sums that add to \( 0 \), which can be brute forced. Make sure to account for floating point errors.
+
+\begin{blackbox}
+    \begin{problem}
+        Let the \textit{image} \( I_p (a) \) of a nonzero element \( a \) modulo a prime \( p \) be the set of all values which \( a^k \) takes on modulo \( p \). That is,
+        \[
+            I_p (a) := \{a^k \bmod p : k \in \mathbb{Z} \}
+        .\]
+
+        \vspace{0.3cm}
+        
+        For \( p = 670770871 \), compute the sum
+        \[
+            \sum_{a = 1}^{p - 1} |I_p(a)|
+        .\]
+    \end{problem}
+\end{blackbox}
+
+I believe the answer should be \( 149185638542303181 \) (although it would be great to have this checked).
+
+Observe that \( p = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 17 \cdot 19 \cdot 29 \cdot 31 + 1 \), so
+\[
+    \mathbb{F}_p^\times \cong \mathbb{Z}_2 \times \mathbb{Z}_3 \times \mathbb{Z}_5 \times \mathbb{Z}_7 \times \mathbb{Z}_{11} \times \mathbb{Z}_{17} \times \mathbb{Z}_{19} \times \mathbb{Z}_{29} \times \mathbb{Z}_{31}
+.\]
+Since \( |I_p(a)| \) is simply the order of \( a \) in \( \mathbb{F}_p^\times \), we must find the sum of all orders. Since each group order is pairwise coprime, CRT allows to identify each \( a \) with its residue within each group. The order of each residue within the group may be multiplied to determine the order of the element \( a \). For a prime \( p \), there are \( p - 1 \) choices for multiplying the order by \( p \) and \( 1 \) choice for leaving the order the same. Thus, denoting \( P \) the set of primes above, sum of the orders should be
+\[
+    \sum_{a = 1}^{p - 1} |I_p(a)| = \prod_{p \in P} (1 + (p - 1) p)
+.\]
+
+\begin{blackbox}
+    \begin{problem}
+        Joseph is bored during the econ test and begins to stare at his scantron paper (featuring bubbles \( A, B, C, D, E \)) imagining a fictional character running sideways along the answer sheet and jumping or falling onto the shaded bubbles.
+
+        \vspace{0.3cm}
+
+        During this process, Joseph begins to wonder: if we randomize the shaded bubbles and there are \( 26 \) problems, what is the expected number of jumps the fictional character will make? Answer his ponderings.
+    \end{problem}
+\end{blackbox}
+
+Note: we should probably improve and clarify the statement of the problem.
+
+By linearity of expectation (excluding the first answer bubble), the answer should be \( 25 p \), where \( p \) is the probability that the first bubble is lower than the second. By symmetry, \( p = (1 - 1/5) / 2 = 2/5 \), so our answer is \( 10 \).
+
+\begin{blackbox}
+    \begin{problem}
+        How many polynomials \( p(x) \) of the form
+        \[
+            p(x) = ax^3 + bx^2 + cx + d
+        \]
+        for \( a, b, c, d \in \{0, 1, \ldots, 9 \} \) have \( x^2 - x - 1 \mid p(x) \)?
+    \end{problem}
+\end{blackbox}
+
+There are plenty of ways to do this, but we can just bash given the constraints (to determine whether \( x^2 - x - 1 \mid p(x) \), it suffices to have that \( p(\varphi) = 0 \)).
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( p = 1021 \). Determine the number of quadruples \( (w, x, y, z) \) such that
+        \[
+            w^7 + 2x^7 + 3y^7 + 4z^7 \equiv 0 \pmod{p}
+        \]
+        and \( 0 \le w, x, y, z < p \).
+    \end{problem}
+\end{blackbox}
+
+The answer should just be \( p^3 \) (\( x \mapsto x^7 \) as well as multiplication by a constant is essentially a permutation).
+
+\begin{blackbox}
+    \begin{problem}
+        A \textit{three term arithmetic progression} is any set of the form \( \{ a, a + d, a + 2d \} \) for positive integers \( a, d \). How many subsets of \( \{1, 2, \ldots, 50 \} \) are three term arithmetic progressions?
+    \end{problem}
+\end{blackbox}
+
+An \( O(n^2) \) brute force suffices.
+
+
+
+\newpage
+
+\section*{NACCP Monster Round Problems}
+
+These are just some sample problem ideas/themes that we may consider for NACCP, in particular the team round (we may also want like blitz/individual round so that we're more inviting to those that aren't massive nerds). In order for the problems to be interesting and inviting, but also not too easy, I'd like to make the contest more around computer-assisted competition math. To support this goal, we may have different levels of difficulty for constraints that offer different levels of points. We can also think about adding penalty for wrong answers and such, but perhaps we'll leave discussing some of that other stuff for a slightly future date.
+
+\subsection*{Recurrences and DP for combo}
+
+\begin{blackbox}
+\begin{problem}
+    We shall call a \textit{asian parent index} in a permutation \( p = p_1, p_2, \ldots, p_n \) an index \( i \) such that \( p_{i-1} / p_i < 1 \).
+
+    \vspace{0.3cm}
+
+    Let \( f(n, k) \) denote the number of permutations \( p \) over the numbers \( 1 \) through \( n \) such that \( p \) contains \( k \) asian parent indices.
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \( 5 \) pts: Find \( f(10, 5) \).
+        \item \( 10 \) pts: Find \( f(10000, 5000) \bmod 10^9 + 7 \).
+    \end{itemize}
+\end{problem}
+\end{blackbox}
+
+\begin{remark}
+    I really want to replace the condition of \( p_{i - 1} / p_i < 1 \) to \( p_{i - 1} / p_i < C \), where we can pick \( C \) to be something more interesting, but it doesn't seem to work out as nicely (deriving the recurrence doesn't work in the same vein, which is very sad).
+
+    This specific case of \( f(n, k) \) where \( C = 1 \) is called the Eulerian numbers for the interested reader.
+\end{remark}
+
+\begin{solution}[5 pts, Brute Force]
+    Since \( 10 \cdot 10! \) is sufficiently small enough, we may simply generate all permutations and iterate through them to count how many have \( k \) asian parent indices.
+\end{solution}
+
+\begin{solution}[10 pts, DP]
+    We shall consider an induction-like argument to derive a recurrence for \( f(n, k) \). In particular, suppose we have a permutation of \( n - 1 \) elements. We wish to add in the value \( n \) to create a permutation of \( n \) elements, and we have \( n + 1 \) places to put this value. Placing the value of \( n \) can either increase the number of asian parent indices by \( 1 \) or keep it the same, and we only have to consider the preceding number from where we place it as no pair can be formed with the number after \( n \). More specifically, there are three apparent cases:
+    \begin{itemize}
+        \item Case 1: We place \( n \) in a preexisting asian parent index. In this case, we lose the original asian parent index value, but we gain another one, so the total number of indices stays the same. When the permutation is of length \( n \) and there are \( k \) asian parent indices already, we have \( k \cdot f(n - 1, k) \) possible choices of placements that will keep the total number of indices the same.
+        \item Case 2: We do not place \( n \) in a preexisting asian parent index, but it still does not form a new index. Since \( n > p_i \) for all \( i \), this can only happen when \( n \) appears at the very start of the permutation. This accounts for another \( f(n - 1, k) \) cases.
+        \item Case 3: We place \( n \) in a new asian parent index. Since we've already ruled out \( k + 1 \) positions, we know that there are \( n + 1 - (k + 1) = n - k \) positions to place \( n \) in this case. This accounts for \( (n - k) f(n - 1, k - 1) \) permutations.
+    \end{itemize}
+    In total, this gives us the recurrence of
+    \[
+        f(n, k) = (n - k) f(n - 1, k - 1) + (k + 1) f(n - 1, k)
+    ,\]
+    where \( f(1, 0) = 1 \) is our initial value.
+
+    Using DP, we can calculate \( f(n, k) \) in \( O(nk) \) time, which is fast enough.
+\end{solution}
+
+\begin{blackbox}
+\begin{problem}
+    Let \( S_n := \{ 1, 2, \ldots, n \} \). We shall denote the \textit{scrupulousness} of a set \( A \subseteq S_n \) to be the sum of all values of \( A \) modulo \( p \). Further, let \( \textsf{scrup}(n, k) \) denote the number of subsets \( A \) of \( S_n \) where \( A \) has scrupulousness \( k \).
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item 5 pts: Find \( \textsf{scrup}(4, 3) \), where \( p = 5 \).
+        \item 10 pts: Find \( \textsf{scrup}(20, 7) \), where \( p = 7 \).
+        \item 25 pts: Find \( \textsf{scrup}(10^6, 50) \), where \( p = 101 \).
+    \end{itemize}
+\end{problem}
+\end{blackbox}
+
+\begin{solution}[5 pts, Paper Bash]
+    Literally just write all the sets out on paper and count buddy.
+\end{solution}
+
+\begin{solution}[10 pts, Computer Bash]
+    Literally just brute force over all sets and count them. This runs in \( O(n \, 2^n) \) time, which is fast enough for \( n = 20 \).
+\end{solution}
+
+\begin{solution}[25 pts, 2D DP]
+    Obviously since \( n = 10^6 \), we're not going to be brute forcing or anything. The bounds motivate us consider a DP solution. Observe that by choosing whether or not we include the \( n \)th element in the set or not, we can derive a recurrence in terms of the counts for \( n - 1 \)
+    \[
+        \textsf{scrup}(n, k) = \textsf{scrup}(n - 1, k) + \sum_{n + i \equiv_p k} \textsf{scrup}(n - 1, i)
+    ,\]
+    but since \( 0 \le i < p \), \( i \) is the unique number \( k - n \bmod p \), so
+    \[
+        \textsf{scrup}(n, k) = \textsf{scrup}(n - 1, k) + \textsf{scrup}(n - 1, k - n \bmod p)
+    .\]
+    We have that \( \textsf{scrup}(0, 0) = 1 \) and \( \textsf{scrup}(0, k) = 0 \) for \( k > 0 \), so this allows us to calculate \( \textsf{scrup}(n, k) \) in \( O(n p) \) time, which is fast enough for the given bounds
+\end{solution}
+
+\subsection*{Finding recurrences at large indices modulo a number}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( M = p_1 p_2 p_3 \cdots p_k \) and suppose we have the recurrence for \( n \ge m \).
+        \[
+            f_n = a_1 f_{n - 1} + a_2 f_{n - 2} + \cdots + a_m f_{n - m}
+        .\]
+
+        \begin{itemize}
+            \item 5 pts: Let \( N = 20 \). Find \( f_N \bmod M \).
+            \item 10 pts: Let \( N = 10^6 \). Find \( f_N \bmod M \).
+            \item 25 pts: Let \( N = 10^{16} \). Find \( f_N \bmod M \).
+        \end{itemize}
+    \end{problem}
+\end{blackbox}
+
+
+\begin{solution}[5 pts, Bash]
+    Literally just bash it out on paper bro. No fancy stuff needed.
+\end{solution}
+
+\begin{solution}[10 pts, Computer Bash]
+    Implement the recurrence with DP/memoization. This runs in \( O(m N) \) time.
+\end{solution}
+
+\begin{solution}[25 pts, CRT]
+    For each prime \( p_i \) dividing \( M \), we can calculate the calculate the period \( r_i \) of \( f_n \bmod p_i \) and all the values \( f_n \) for \( 0 \le n < r_i \) in \( O(p^m) \) time (provable by a Pigeonhole argument). Using this, we get a system of congruences for \( f_N \) of the form
+    \[
+        f_N \equiv f_{N \bmod r_i} \pmod{p_i}
+    \]
+    for \( 1 \le i \le k \). We can solve this system with CRT. This solution takes approximately \( O(p_1^m + p_2^m + \cdots + p_k^m) \) time.
+\end{solution}
+
+\begin{remark}
+    Obviously for the contest we shall choose \( p_1, p_2, \ldots, p_k \) (they should be relatively small primes) and \( m \) (this should also be decently small) and \( a_1, a_2, \ldots, a_m \) and \( f_0, f_1, \ldots, f_{m - 1} \) and we won't factor the modulus for them (perhaps could be a hint), but this is just for understanding I suppose.
+\end{remark}
+
+\subsection*{Random process game expected values}
+
+\begin{blackbox}
+    \begin{problem}
+        It's the start of the year and Mrs. Lavelle wants her orchestra class to practice staying on beat. She sets up a metronome so that a constant pulse beat is played. Mrs. Lavelle sets up her students in a particular arrangement, modelled by a graph in our case, and designates a starting student. On every beat, the designated student claps and then chooses someone they are adjacent to as the next designated student for the next beat. Mrs. Lavelle's students, all being Asian and thus soulless machines, will pick a new designated student uniformly randomly from their adjacent students.
+
+        \vspace{0.2cm}
+
+        What is the expected number of claps until you are chosen to be the designated student?
+
+        \begin{itemize}
+            \item 5 pts: The arrangement is a \( 1 \times 5 \) grid (see diagram for the positions of you and the initial designated player (lol we don't have a diagram yet)).
+            \item 10 pts: The arrangement is a \( 10 \times 10 \) grid (see diagram for the positions of you and the initial designated player (lol we don't have a diagram yet)).
+            \item 25 pts: The arrangement is a \( 15 \times 15 \) hexagonal lattice (see diagram for the positions of you and the initial designated player (lol we don't have a diagram yet)).
+        \end{itemize}
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}[5 pts, Bash]
+    I won't write out the exact argument for time reasons but you very much can just bash this small case out on paper.
+\end{solution}
+
+\begin{solution}[10 and 25 pts, Computer Bash]
+    This solution is just like the paper solution where you write a giant system of equations but this time you just make numpy do some Gaussian elimination trust.
+\end{solution}
+
+\subsection*{Roots of unity sieve}
+
+\begin{blackbox}
+    \begin{problem}
+        Kelly Tai is looking to rizz up even more people at North Allegheny Senior High School, which currently contains \( n \) rizzable candidates. Kelly Tai, however, is very particular about applying her ginormous charisma, and she only wishes to collect groups of people of size that is a multiple of \( q \), where \( q \) is guaranteed to be prime. Let \( f(n, q) \) denote the number of different possible groups of people Kelly Tai can rizz up.
+
+        \vspace{0.2cm}
+
+        \begin{itemize}
+            \item 5 pts: Find \( f(6, 2) \).
+            \item 10 pts: Find \( f(10^6, 17) \bmod {10^9 + 7} \).
+            \item 25 pts: Find \( f(10^{16}, 29) \bmod{29059} \).
+        \end{itemize}
+    \end{problem}
+\end{blackbox}
+
+\begin{solution}[5 pts, Binomial Coefficient Bash]
+    From a clear combinatorial argument, we can see that
+    \[
+        f(n, q) = \sum_{k} \binom{n}{qk} 
+    ,\]
+    and indeed this will be used in all of the solutions. Through either straight brute force bash or realizing that \( f(n, 2) = 2^{n - 1} \), we get that \( f(6, 2) = 32 \).
+\end{solution}
+
+\begin{solution}[10 pts, Precomputation and Brute Force]
+    We can precompute factorials and inverse factorials modulo \( 10^9 + 7 \) up to \( n \) so that we can evaluate binomial coefficients in constant time. Then all we have to do is directly compute the sum as shown in the previous solution.
+\end{solution}
+
+\begin{solution}[25 pts, Primitive Root Sieve]
+    It is well known that
+    \[
+        \sum_{k} \binom{n}{qk} = \frac{1}{q} \sum_{k = 0}^{q - 1} \left(1 + e^{2\pi ik / q} \right)^{n} 
+    .\]
+    In trying to compute this, particularly for the large value of \( n \) we have, we run into a rather annoying problem: floating point overflow. To my knowledge, this cannot be sidestepped with any sort of floating point techniques. Thus, we must turn to strictly integer arithmetic.
+
+    In particular, we shall emulate this roots of unity sieve over \( \mathbb{F}_{29059} \).  Our main goal is to find some primitive roots of unity in this finite field, which then reduces the problem to some simple binary exponentiation modulo a prime.
+
+    For convenience sake, let \( p := 29059 \). Observe that \( q \mid (p - 1) \), so by Cauchy's theorem, \( \mathbb{F}_p \) has an element (and thus a cyclic subgroup) of order \( q \). These are precisely the roots of unity that we wish to find.
+
+    Either using linear search (does this run fast enough?), or randomly sampling a generator and then directly finding roots of unity, we can choose one such value \( \omega \) as our primitive root, where \( \omega \ne 1 \). Our answer is then
+    \[
+        q^{-1} \sum_{k = 0}^{q - 1} (1 + \omega^k)^n \pmod{p} 
+    .\]
+\end{solution}
+
+
+\end{document}

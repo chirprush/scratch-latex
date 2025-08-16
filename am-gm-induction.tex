@@ -1,0 +1,23 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+Our induction hypothesis tells us that
+\begin{align*}
+    A_1 := \frac{x_1 + x_2 + \cdots + x_n}{n} &\ge \sqrt[n]{x_1 x_2 \cdots x_n}, \\
+    A_2 := \frac{x_{n + 1} + x_{n + 2} + \cdots + x_{2n}}{n} &\ge \sqrt[n]{x_{n + 1} x_{n + 2} \cdots x_{2n}}, \\
+    & \vdots \\
+    A_k := \frac{x_{n(k-1) + 1} + x_{n(k-1) + 2} + \cdots + x_{nk}}{n} &\ge \sqrt[n]{x_{n(k-1) + 1} x_{n(k - 1) + 2} \cdots x_{nk}}
+,\end{align*}
+so if we know that
+\[
+    \frac{y_1 + y_2 + \cdots + y_k}{k} \ge \sqrt[k]{y_1 y_2 \cdots y_k}
+,\]
+then we have that
+\[
+    \frac{x_1 + x_2 + \cdots + x_{nk}}{nk} = \frac{A_1 + A_2 + \cdots + A_k}{k}  \ge \sqrt[k]{A_1 A_2 \cdots A_k} \ge \sqrt[nk]{x_1 x_2 \cdots x_{nk}}
+.\]
+
+\end{document}

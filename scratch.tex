@@ -1,0 +1,25 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+Determine the number of pairs \( (x, y) \) where \( 1 \le x, y \le N \) and \(
+\gcd (x,y) = 1 \).
+\begin{align*}
+    \sum_{i = 1}^{N} \sum_{j = 1}^{N} [\gcd(x, y) = 1] &= \sum_{i = 1}^{N} \sum_{j = 1}^{N} \sum_{d \mid \gcd(i, j)} \mu(d) \\
+    &= \sum_{i = 1}^{N} \sum_{j = 1}^{N} \sum_{d = 1}^{N} [d \mid \gcd(i, j)] \mu(d) \\
+    &= \sum_{i = 1}^{N} \sum_{j = 1}^{N} \sum_{d = 1}^{N} [d \mid i] [d \mid j] \mu(d) \\
+    &= \sum_{d = 1}^{N} \mu(d) \sum_{i = 1}^{N} [d \mid i] \sum_{j = 1}^{N}  [d \mid j] \\
+    &= \sum_{d = 1}^{N} \mu(d) \left\lfloor \frac{N}{d} \right\rfloor^2
+.\end{align*}
+
+Determine
+\begin{align*}
+    \sum_{i = 1}^N \sum_{j = 1}^N \gcd(i, j) &= \sum_{i = 1}^{N} \sum_{j = 1}^N \sum_{d = 1}^N d [\gcd(i, j) = d] \\
+    &= \sum_{d = 1}^{N} d \sum_{i = 1}^N \sum_{j = 1}^N [\gcd(i, j) = d] \\
+    &= \sum_{d = 1}^N d \sum_{i = 1}^{\lfloor N / d \rfloor} \sum_{j = 1}^{\lfloor N / d \rfloor} [\gcd(i, j) = 1] \\
+    &= \sum_{d = 1}^N d \sum_{k = 1}^{N} \mu(k) \left\lfloor \frac{N}{kd} \right\rfloor^2
+.\end{align*}
+
+\end{document}

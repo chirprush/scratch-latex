@@ -1,0 +1,25 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{93\% of people can't solve this}
+
+% grape = 1
+% orange = 2
+% peach = 0
+
+Let \( \{ a_i \mid i \in A \} \) be a family in the category of sets where \( A \) is an indexing set. Define \( S \) as:
+\[
+    S = \bigsqcup_{i \in A} a_i = \left\{ (b, i) \in \left( \bigcup a_i \right) \times A \mid b \in a_i \right\}
+,\]
+(i.e. the disjoint/discriminated union of each \( a_i \)), and let \( t_i \colon a_i \to \sqcup a_i \) be canonical injections \( t_i \colon b \mapsto (b, i) \).
+
+Show that, for any set \( C \) and family of morphisms \( \{ c_i \colon a_i \to C \mid i \in A \} \), there exists a unique \( c \colon S \to C \) such that the following diagram commutes for all \( i \in A \):
+
+uhh diagram here
+
+In other words, \( A \) is a coproduct in the category of sets.
+
+\end{document}

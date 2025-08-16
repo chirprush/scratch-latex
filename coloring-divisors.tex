@@ -1,0 +1,123 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Coloring Divsiors: Summation Techniques}
+
+Let me set the scene. I have an arithmetic function \( f(n) \) and a really fast way to compute the divisor sum
+\[
+    (f * 1)(n) = \sum_{d \mid n} f(d)
+.\]
+I want to be able to compute the linear sum (or a suitable approximation) in
+sublinear time
+\[
+    \sum_{i = 1}^{n} f(i) 
+.\]
+
+\subsection*{Simple Divisor Coloring}
+
+As a first shot, let's try coloring divisors with a couple divisor sums! Of
+course, the following is not an equivalent problem, but it's an interesting
+problem in of itself and it will perhaps shed some insight on our overall
+goal.
+\begin{blackbox}
+    \begin{problem}
+        Let \( m \le n \) be natural numbers. Consider the set of numbers \( S := \{ 1,
+        2, \ldots, m \} \) where each number starts out as unpainted. A move
+        consists of the following:
+        \begin{enumerate}
+            \item Pick a value \( k \) where \( 1 \le k \le n \).
+            \item Paint all of the divisors of \( k \) in \( S \).
+        \end{enumerate}
+
+        What is the minimum number of moves required to paint all of \( S \)?
+    \end{problem}
+\end{blackbox}
+
+For a fixed \( m \) and \( n \), let \( J(m, n) \) denote this quantity.
+For our goal of sublinear summation, we need \( J(m, n) = o(m) \). Note that
+an arrangement necessarily will paint some values multiple times.
+
+We can observe some very basic properties.
+
+\begin{fact}
+    For \( n_1 \ge n_2 \), \( J(m, n_1) \le J(m, n_2) \).
+\end{fact}
+
+This follows very basically from the fact that any arrangement of moves
+(perhaps I should lump \( m, n \), and the set of moves into a tuple?) that works for \( n = n_2 \) will work for \( n = n_1 \).
+
+\begin{fact}
+    \( J(n, n) = \lceil n/2 \rceil \).
+\end{fact}
+
+\begin{solution}
+    Observe that \( J(n, n) \ge \lceil n / 2 \rceil \), as any \( k \) where \(
+    2k > n \) must be painted, which can only happen if we choose all of these
+    values (because no higher multiples exist). On the other hand, if we do
+    indeed choose all these values of \( k \), their divisors will cover the
+    rest of \( S \), since we can associate any \( k \) where \( 2k < n \) to \(
+    2k \).
+\end{solution}
+
+A combination of the two facts above yields that \( J(m, n) \le \lceil m / 2
+\rceil \). A very pertinent question now is to determine how sharp this bound turns out to be. We can inspect this by looking at different families of growth rates of \( m \) in terms of \( n \). In particular, we would like to determine the asymptotic behavior of
+\begin{itemize}
+    \item \( J(n / 2, n) \)
+    \item \( J(\sqrt{n}, n) \)
+    \item \( J(\log n, n) \)
+\end{itemize}
+
+By the first fact, these form a nonincreasing sequence, and intuitively, we
+should expect it to be decreasing. This is further evidenced by the fact that
+for sufficiently small \( m \) in terms of \( n \), \( J(m, n) = O(1) \). As a
+concrete example, consider the case \( m! \le n \).
+
+The only way we'll realistically be able to gain an intuitive grasp on the
+problem is if we appeal to computation. This will allow us to compute concrete
+values of \( J(m, n) \), and in determining an algorithm to compute \( J(m, n)
+\), we may get a better grasp on the problem itself.
+
+Let's try and work out some computation details. This is particular type of
+problem is difficult because it doesn't lend well to brute force (exponential
+choices) or greedy algorithms. We shall try to make some simplifying
+observations first.
+
+\begin{observation}
+    There exists a set of moves which obtain the minimum number of moves \( J(m, n) \) by only picking values of \( k \) such that \( 2k > n \).
+\end{observation}
+
+This follows because if we had \( 2k < n \), we could always pick \( 2k \) instead of \( k \). This means we only have to consider the corresponding \( 2^{\lceil n / 2 \rceil} \) subsets.
+
+Another helpful solution technique is to draw pictures. For each choice of \( k
+\), we could draw a dot diagram consisting of the divisors of \( k \), and it
+suffices to pick a set of \( k \) where for each \( 1 \le i \le m \) we view at
+least one dot, but this gets unwieldy.
+
+Another more applicable picture that would help is a directed graph. Consider a
+directed graph with vertices \( \{1, 2, \ldots, n \} \). We draw an edge \( i
+\rightarrow j \) iff \( j \mid i \) and \( j < i \). In fact, this forms a DAG.
+However, we only care about choosing the latter half of the \( n \) values for
+moves, and we only care about when the former \( m \) values are a part of the
+subgraph starting from the chosen node. Thus, we can forget all the middle
+stuff and just associate each \( k \) in the latter half with its divsiors that
+are less than or equal to \( m \). This sort of becomes the set covering
+problem, which is NP-complete. Of course, this does not mean our problem is
+necessarily NP-complete (we have some extra underlying structure), but it does
+verify our intuition that this is not easy. Luckily, this gives us a good starting point, as there exist approximations to the set covering problem that only tack on a factor of \( \log n \) (one example is the greedy algorithm).
+
+We can compute all the edges in \( O(n \log m) \) time by just iterating all
+multiples of numbers less than or equal to \( m \). In fact, we would expect there are
+\[
+    |E| = \sum_{i = 1}^{m} \left( \left\lfloor \frac{n}{2i} \right\rfloor + O(1) \right) = \frac{1}{2} n \log m + O(m)
+\]
+edges.
+
+Our algorithm starts by picking the vertex \( v \) with the largest outdegree. From here, we can remove all edges that point to a vertex adjacent to \( v \), updating the outdegree counts of each vertex in a sorted queue. We then repeat this process on the unselected vertices until we have removed all edges from the graph. This gives an \( O(n \log m) \) runtime. This is actually rather tractable, although one must remember that this returns a heuristic upper bound on the problem and not the exact answer.
+
+(Also I think there might be a linear algebra approach with tropical algebra?? I'm not sure)
+
+
+\end{document}

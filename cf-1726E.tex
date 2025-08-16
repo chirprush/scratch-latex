@@ -1,0 +1,52 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Codeforces Problem 1726E}
+
+\begin{sidebox}
+    \begin{problem}
+        We call a permutation \( \sigma \) of length \( n \) \textit{almost perfect} if for all \( 1 \le i \le n \), \( |\sigma(i) - \sigma^{-1}(i)| \le 1 \).
+    \end{problem}
+\end{sidebox}
+
+\begin{solution}
+    \begin{observation}
+        Since the order in which we check the condition for \( i \) doesn't necessarily matter, we could let \( i = \sigma(j) \) and transform the condition into
+        \[
+            |\sigma^2(j) - j| \le 1
+        .\]
+        While a little far-fetched, if we could know the structure of such permutations sufficiently well, we could count and solve the problem this way using some interesting recurrence properties.
+
+        Unfortunately, this is probably intractable. One may be fooled into thinking this is simply the alternating group \( A_n \) where we may have to account for some elements being the square of multiple permutations, but this is actually not the case. The smallest counterexample exhibiting itself at \( n =6  \). The following GAP code can verify this:
+        \begin{verbatim}
+        gap> Set(List(Elements(SymmetricGroup(6)), x -> x^2))
+             = Set(Elements(AlternatingGroup(6)));
+        false
+        \end{verbatim}
+    \end{observation}
+    
+    \begin{observation}
+        Suppose we have a cycle decomposition of \( \sigma \). In this case, we have that \( \sigma(i) \) and \( \sigma^{-1}(i) \) are taken from the same cycle, being separated by one element. Does it necessarily hold that the cycle length must be even?
+    \end{observation}
+
+    After a bit more pondering, we have the following claim:
+
+    \begin{claim}
+        Let \( l \) be the cycle length of any such cycle in our specified permutation. We have that \( l \) cannot be odd for \( l \ge 3 \).
+    \end{claim}
+
+    Since \( l \) is then even, and steps are of length \( 2 \), there are two disjoint sequences in each cycle of length \( \lfloor l / 2 \rfloor \). Moreover, these sequences must be monotonic by way of contradiction. This gives us bounds on the size of \( l \). In particular, \( l \) must be either \( 1 \), \( 2 \), or \( 4 \).
+
+    We shall consider a mental model of trinary strings, where we denote a \( 1 \) at the \( i \)th position if \( i \) is contained in a \( 1 \)-cycle, a \( 2 \) if its in a \( 2 \)-cycle, and \( 4 \) if its in a \( 4 \)-cycle. After knowing the number of such strings, we can pair cycles later. With this, we are motivated to go casewise on the number of \( 4 \)-cycles, denoted by \( s \), and the number of \( 2 \)-cycles, denoted by \( t \). This gives us
+    \[
+        \textsf{answer} = \sum_{s = 0}^{\lfloor n / 4 \rfloor} \sum_{t = 0}^{\lfloor (n - 4s) / 2 \rfloor} \binom{n - 4s}{2t} f(n, 2s) \cdot \frac{(2s)!}{2^s s!} \cdot \frac{(2t)!}{2^t t!}
+    ,\]
+    where \( f(n, k) \) counts the length \( n \) strings where we have inserted \( k \) length \( 2 \) strings.
+
+    % Wait chat how do we get this to be faster than O(n^2) time. I know the problem tag had FFT but I'm not seeing it ngl.
+\end{solution}
+
+\end{document}

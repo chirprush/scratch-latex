@@ -1,0 +1,199 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{MSE Gaussian Zeta Post}
+
+Consider the sum over nonzero \( z \)
+\[
+    \sum_{z \in \Z[i]} \frac{1}{z^4} = \sum_{z \in \Z[i] / \Z^\times [i]} \frac{4}{z^4}
+,\]
+which numerically evaluates to something suspiciously close above \( \pi \).
+What does it actually evaluate to?
+
+Using the left-hand side, we obviously have that the sum is real (pair up with complex conjugates). 
+
+Using the right-hand side, we can see that it's definitely not zero (it would if the exponent were any other residue class modulo \( 4 \)).
+
+Wait okay let \( \mathcal{P} \) denote all Gaussian primes. The sum is then
+\[
+    \sum_{z \in \Z[i]} \frac{1}{z^4} = \prod_{z \in \mathcal{P}} \frac{1}{1 - z^{-4}}
+,\]
+and I think if we truncate this then surely we can evaluate to more precision right? Lmao how do I even prime sieve for Gaussian primes (finding inert primes is the same deal but I don't know about the new ones). Okokok so what if we tested all pairs of \( n^2 + m^2 \) and if its prime (easily checkable if precomputed a prime sieve) and it's congruent to \( 1 \) modulo \( 4 \), then we get the Gaussian prime \( n + im \).
+
+Okay the only thing I worry about is like: does a prime times a unit count as a prime? Or should I just mod out by the units? Wait oh yeah I think we do surely mod out by the units. But don't forget the complex conjugates.
+
+Okay this is already \href{https://en.wikipedia.org/wiki/Lemniscate_elliptic_functions#Hurwitz_numbers}{well known} apparently. I think this is actually a good thing because it means with the generalized Dirichlet series stuff we can hopefully explore this in some more generality.
+
+This makes me want to get into modular forms and elliptic curves tbh.
+
+\newpage
+
+\section*{New Work}
+
+For our purposes, we consider a function \( f: \Z[i] \to \C \)
+\textit{good} if \( f(z) = f(iz) = f(-z) = f(-iz)\). We can derive a theory of
+Dirichlet convolutions over the group of good functions \( G \). In particular,
+this tacks on multiplicative factor of \( 4 \) to one's expected notion of
+Dirichlet convolutions. Formally, the identity function \( \varepsilon \) is
+given by
+\[
+    \varepsilon(z) = \begin{cases}
+        \frac{1}{4} & \text{if } z \in \{1, -1, i, -i\}, \\
+        0 & \text{otherwise.}
+    \end{cases}
+\]
+With some work, we can probably extend this to arbitrary commutative rings (where the constant \( 4 \) is instead the order of the group of units). This, however, is not my main focus right now. I want to work specifically in the Gaussian integers, because it seems like a nice, concrete case. In particular, I want to try and replicate Dirichlet's theorem on arithmetic progressions but for the Gaussian integers and see where it fails (it has to fail because it's equivalent to Landau's fourth problem on the infinitude of primes of the form \( n^2 + 1 \) and like there's no way the solution would be this elementary).
+
+This allows us to create analogues for functions such as \( \mu \) as well as \( \varphi := \mu * |z| \), which (I believe) has the same combinatorial properties when considering the Gaussian integers modulo some \( z \).
+
+One of our most important mappings will be an analogue of Dirichlet series. We have a continuum of homomorphisms \( L_s : G \to \R_{\ge 0} \) defined by
+\[
+    L_s (f) = \sum_{z \in \Z[i] \setminus \{ 0 \} } \frac{f(z)}{N(z)^s}
+.\]
+From this, we can derive analogues of important number theoretic functions like the Riemann zeta function (along with the Euler product over all Gaussian primes):
+\[
+    \zeta (s) := L_s(1) = \left( \prod_{p} \frac{1}{1 - N(p)^{-s}} \right)^{1/4}
+,\]
+where \( 1(z) := \frac{1}{4} \) for all \( z \).
+
+We make note of the convergence properties for \( \zeta(s) \). We can decompose the sum as
+\[
+    \zeta(s) = \frac{1}{4} \sum_{r = 1}^{\infty} \frac{C(r)}{r^{2s}}
+,\]
+where \( C(r) \) denotes the number of solutions \( (m, n) \) to \( m^2 + n^2 = r^2 \). By the Gauss circle problem (or revolving solids lmao), \( C(r) = O(r) \), so \( \zeta(s) \) converges for all \( s > 1 \) and diverges as \( s \to 1^+ \), just as we have for the classic Riemann zeta function.
+
+We can now use this to show the infinitude of Gaussian primes via the Euler product:
+\[
+    \log \zeta(s) = - \frac{1}{4}\sum_{p} \log(1 - N(p)^{-s}) = \frac{1}{4}\sum_{p} \sum_{n = 1}^{\infty} \frac{N(p)^{-ns}}{n} = \frac{1}{4}\sum_{p} \frac{1}{N(p)^{s}} + O(1)
+,\]
+so the sum of the reciprocal norms diverges as \( s \to 1^+ \), which is only possible if there are infinitely many Gaussian primes (I'm pretty sure this isn't circular?).
+
+The next thing that Dirichlet's argument uses pertains to characters, so we have to do a little bit of work with ideals. The main task of this mini subsegment is to understand what it means to work modulo a Gaussian integer and then to utilize this to understand characters.
+
+Formally, for a modulus \( z \), we are concerning ourself with \( \Z[i]/( z ) \), where \( ( z ) \) represents the ideal generated by \( z \). Luckily, the Gaussian integers (1) form a principal integral domain and (2) have very easy to visualize ideals. This makes work intuitive, since I'm far from a ring theory guy.
+
+One very useful remark is that \( \Z[i] / (z) \cong \Z / N(z) \Z \). This allows us to extend \( \varphi(z) := \varphi(N(z)) \). Thus, for a given \( z \), we define the group of Dirichlet characters modulo \( z \) to be all group homomorphisms from \( (\Z[i] / (z))^\times \) to \( \C^\times \), of which there are \( \varphi(z) \) elements. These characters can then be extended to the domain of \( \Z[i] \) (abuse of notation) by letting \( \chi(x) = 0 \) if \( \gcd(x, z) > 1 \) and \( \chi(x) = \chi(y) \) iff \( x \equiv y \pmod z \). There are a few orthogonality relations that readily arise:
+\begin{align*}
+    \frac{1}{\varphi(z)} \sum_{x \in (\Z[i]/(z))^\times} \chi(x) &= \begin{cases}
+        1 & \text{if } \chi = 1, \\
+        0 & \text{otherwise.}
+    \end{cases} \\
+    \frac{1}{\varphi(z)} \sum_{\chi} \chi(x) &= \begin{cases}
+        1 & \text{if } x = 1, \\
+        0 & \text{otherwise.}
+    \end{cases} \\
+    \frac{1}{\varphi(z)} \sum_{x \in \Z[i]/(z)} \chi(x) \overline{\psi(x)} &= \begin{cases}
+        1 & \text{if } \chi = \psi, \\
+        0 & \text{otherwise.}
+    \end{cases} \\
+    \frac{1}{\varphi(z)} \sum_{\chi} \chi(x) \overline{\chi(y)} &= \begin{cases}
+        1 & \text{if } x \equiv y \pmod{z}, \\
+        0 & \text{otherwise.}
+    \end{cases} \\
+\end{align*}
+
+\newpage
+
+\section*{Actual MSE Post}
+
+\textbf{How does Dirichlet's argument for arithmetic progressions break down over the Gaussian integers?}
+
+A classic argument in analytic number theory is to use Dirichlet characters and Dirichlet series to show that the sum of the reciprocals of primes congruent to $ a $ modulo $ n $ diverges (where $ (a, n) = 1 $). As a consequence, there are infinitely primes $ p $ of the form $ a + nd $. Naturally, one wonders whether such an argument generalizes to other number systems, with the Gaussian integers being a rather nice prototypical example.
+
+However, primes in Gaussian integer progressions are far from trivial. Let $ N(a + bi) := a^2 + b^2 $ denote the norm of a Gaussian integer. A Gaussian integer $ z $ is a Gaussian prime iff $ z $ is inert up to multiplication by a unit or $ N(z) $ is prime in the natural number sense. Hence, a full analogue of Dirichlet's theorem could guarantee infinitely many primes of the form $ m^2 + 1 $ if we select $ a = 1, n = 2i $ (importantly, $ (a, n) = 1 $ here too). This is a large open problem in number theory, which makes me highly doubtful of its proof through elementary methods. With this being said, I'm not exactly sure at what point in Dirichlet's proof do the Gaussian integers break the argument, hence my posting of this question.
+
+I will now attempt to lay out an argument I think is analogous.
+
+\textbf{$ L $-functions.} Define
+$$
+    L(s, f) := \sum_{z \in \mathbf{Z}[i] \setminus \{0\}} \frac{f(z)}{N(z)^s}
+.$$
+In particular, we have a nice analogue of the Riemann zeta function given by
+$$
+    \zeta(s) := \frac{1}{4} \sum_{z \in \mathbf{Z}[i] \setminus \{0 \}} \frac{1}{N(z)^s}
+,$$
+or in other words $ \zeta(s) = L(s, \frac{1}{4}) $. By the Gauss circle problem, we can estimate the number of solutions $ (n, m) $ of $ n^2 + m^2 = r^2 $ to be $ c(r) = 2 \pi r + o(r) $, which allows us to estimate $ \zeta(s) $ through sum reindexing:
+$$
+    \zeta(s) = \frac{1}{4} \sum_{r = 1}^{\infty} \frac{c(r)}{r^{2s}} = \frac{\pi}{2} \sum_{r = 1}^{\infty} \frac{1}{r^{2s - 1}} + o(r^{1 - 2s})
+,$$
+so $ \zeta(s) $ diverges as $ s \to 1^+ $ and converges for $ \operatorname{Re}s > 1 $ just as it does classically.
+
+\textbf{Dirichlet Characters.} As far as I can tell, Dirichlet characters are well-defined over the Gaussian integers due to being a Euclidean domain. Formally, we work over $ \mathbf{Z}[i] / (z) $, where $ (z) $ represents the ideal generated by $ z $. Since $ \mathbf{Z}[i] / (z) \cong \mathbf{Z} / N(z) \mathbf{Z} $, the dual group and such should follow easily. We can then extend the group characters $ \chi $ to the full domain of $ \mathbf{Z}[i] $ in the usual way: $ \chi(x) = 0 $ if $ (x, z) > 1 $ and $ \chi(x) = \chi(y) $ if $ x \equiv y \pmod z $. We can also define $ \varphi(z) := \varphi(N(z)) $ so that it retains its combinatorial properties.
+
+\textbf{Euler Product Formula and Filtering.} We have an analogous Euler product formula for completely multiplicative $ \chi $:
+$$
+    L(s, \chi) = \left( \prod_{p} \frac{1}{1 - \chi(p)N(p)^{-s}} \right)^{1/4}
+,$$
+where the $ 1/4 $ exponent corrects for the fact that $ p, -p, ip, -ip $ are all primes. Taking the logarithm of both sides and manipulation yields
+$$
+    \log L(s, \chi) = - \frac{1}{4} \sum_{p} \log(1 - \chi(p)p^{-s}) = \frac{1}{4} \sum_{p} \sum_{n = 1}^{\infty} \frac{\chi(p)}{n p^{ns}} = \frac{1}{4}\sum_{p} \frac{\chi(p)}{p^s} + O(1)
+,$$
+so we can apply a filtering argument such as
+$$
+    \frac{1}{\varphi(z)} \sum_{\chi} \overline{\chi(a)} \log L(s, \chi) = \frac{1}{4}\sum_{p} \frac{1}{p^s} \sum_{\chi} \chi(pa^{-1}) + O(1) = \frac{1}{4}\sum_{p \equiv a (z)} \frac{1}{p^s} + O(1)
+.$$
+(Credits to \href{https://math.stackexchange.com/questions/4711347/whats-the-idea-of-dirichlet-s-theorem-on-arithmetic-progressions-proof}{this MSE post} for the condensed classical argument).
+
+Assuming each $ L(1, \chi) $ is finite and nonzero except for the case of the principal character, we may now take $ s \to 1^+ $ and see that the real part of the left hand side diverges, so there must be infinitely many primes $ p $ where $ p \equiv a \pmod{z} $.
+
+\textit{Thoughts.} Of course, this is not a very detailed argument. Some points are handwavy, and it could be that I am missing some convergence problem or something of the like. But to me, the only big assumption seems to be that $ L(1, \chi) $ is finite and nonzero. I don't know how to immediately prove such a statement in general, but I do know how to tackle specific cases. Consider $ z = 1 + i $ so that $ \varphi(z) = 1 $. In this case, the only character is the trivial principal. This would be enough to claim that there are infinitely primes of the form
+$$
+    N(1 + (1 + i)d) = 2d^2 + 2d + 1
+,$$
+and again this seems absurd.
+
+In addition, I'm sure that Mathematica can show the finiteness and nonzero-ness of some small but less trivial cases like $ z = 2 + i $.
+
+Thus, \textit{where am I going wrong with my argument?}
+
+\textit{Edit.} I am making an incorrect claim about the Euler product, but the argument also doesn't die entirely. In particular,
+\begin{align*}
+    L(s, \chi) &= \frac{1}{4}\sum_{x \in \mathbf{Z}[i] \setminus \{0\}} \frac{\chi(x)}{N(x)} + \frac{\chi(ix)}{N(ix)} + \frac{\chi(-x)}{N(-x)} + \frac{\chi(-ix)}{N(-ix)} \\
+    &= \frac{1}{4} \sum_{x \in \mathbf{Z}[i] \setminus \{0 \}} \frac{\chi(x)}{N(x)} (\chi(1) + \chi(i) + \chi(-1) + \chi(-i))
+.\end{align*}
+This vanishes except for when \( \varphi(z) = 1 \), meaning the \( z = 1 + i \) case is still concerning.
+
+\newpage
+
+\section*{Revisions and Readying for a Blog Post}
+
+It's been a while since I've worked on this and I'm now returning to the
+problem with some more background. There's a couple things to point out.
+
+Firstly, the main problem is that I am proving there are infinitely Gaussian
+primes of the form \( a + nd \), where \( a, n, d \in \Z[i] \), but I'm interpreting
+it as proving infinitely many primes of the form \( a + nd \), where \( a, n
+\in \Z[i] \) and \( d \in \Z \). This is just stupidity on my part, but also a
+good sign, since we can now reassuredly say that the method doesn't break down.
+
+Another problem that makes the entire process of defining and managing the zeta
+function and related number theoretical function is the fact that past Rushil
+insisted on avoiding ideals and working directly with elements of the ring.
+This led to the really stupid factors associated with the number of units in
+the ring (along with the matrix stuff and even some very dubious canceling of
+functions that should not have canceled). Moving forward, we shall use ideals
+instead. This moves us toward the actual definition of the Hecke grossencharacters.
+
+It should be noted that the constructions we're doing here only really work for
+the ring of integers in a number field (although the ring used in the Dirichlet
+convolution group need not be so) because things like polynomial rings don't
+really have a good notion of a norm (maybe think longer on this though).
+Another thing about the ring of integers is that it forms a Dedekind domain, so
+we have unique factorization over the ideals of the ring. Thus, we don't have
+to worry about UFD problems (like for example with \( \Z[\sqrt{-5}] \)).
+
+Further, I even explicitly make the \textit{highly nontrivial}\footnote{See \href{https://mathoverflow.net/questions/403674/how-essential-is-the-vanishing-of-the-dirichlet-l-functions-to-dirichlets-the}{here}} assumption that
+\( L(1, \chi) \) is nonzero for all nontrivial \( \chi \). In the original
+proof of Dirichlet's theorem for the integers, this is actually equivalent to
+the prime number theorem (maybe I should prove the prime number theorem as well
+lmao wait that would be really cool for number fields actually the proof is
+lowkey hard even in just the integers), so it's really not something I should
+just gloss over like that.
+
+I think this along with the further generalization of Dirichlet convolution groups to have
+commutative ring domains will make a good article for Convolution Canonicity part 1.5.
+
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{A Exponential Logarithmic Recurrence}
+
+\begin{blackbox}
+    \begin{problem}
+        Let \( (a_n)_{n = 0}^\infty \) be a sequence defined by \( a_0 = 1 \) and
+        \[
+            a_{n} = 1 + \frac{a_{2M - (n + 1)}}{a_{n-M}}
+        ,\]
+        where \( M = 2^{\lfloor \log_2 n \rfloor} \).
+
+        \vspace{0.3cm}
+
+        Can we find a (reasonable) closed form for \( a_n \)?
+    \end{problem}
+\end{blackbox}
+
+For convenience, let \( k = \lfloor \log_2 n \rfloor \) so that \( M = 2^k \).
+
+\begin{idea}
+    First, we should check that the sequence is well-defined (i.e. the indices
+    are well behaved). Clearly, \( 0 \le n - M < n \), so the denominator is
+    well behaved, and \( 0 \le 2M - (n + 1) < 2^k = M \), so the numerator term
+    is well behaved. For the denominator, the lower bound is achieved precisely
+    when \( n \) is a power of \( 2 \), and the upper bound is achieved when \(
+    n = 2M - 1 \). For the numerator, the lower bound equality is achieved when \( n = 2M - 1 \), and upper bound equality is achieved when \( n \) is a power of \( 2 \).
+\end{idea}
+
+\begin{idea}
+    Maybe it has something to do with the base \( 2 \) expansion of \( n \)?
+\end{idea}
+
+\begin{idea}
+    Maybe we should consider when \( n \) is a power of \( 2 \) or close to it?
+\end{idea}
+
+\begin{idea}
+    Look at \( a_n \) and \( a_{2M - 1 - n} \) and compare. Perhaps we can
+    multiply the denominator over to get some weird non-linear stuff?
+\end{idea}
+
+\begin{idea}
+    Surely we consider \( M \) fixed. This let's us consider the sequence as just some constant shifts (although one index is decreasing in \( n \) and another increasing).
+\end{idea}
+
+\begin{idea}
+    The numerator term is just flipping all the bits in \( n \) up to the most
+    significant bit. The denominator term peels off the most significant bit.
+\end{idea}
+
+\begin{observation}
+    Consider \( n = 2^k - 1 \). Then, we have
+    \[
+        a_n = 1 + \frac{1}{a_{2^{k - 1} - 1}}
+    .\]
+    Thus, \( a^{2^k - 1} = F_{k + 1}/F_{k} \). From this, we can further collect that \( a_{2^k} = 1 + a_{2^k - 1} = F_{k + 2} / F_k \).
+\end{observation}
+
+\begin{observation}
+    Consider the sequence \( i_n \) defined by \( i_0 = 1 \) and
+    \begin{align*}
+        i_{2n} &= 2 i_{2n - 1}, \\
+        i_{2n + 1} &= 2 i_{2n} + 1
+    .\end{align*}
+    Then, observe that
+    \[
+        a_{i_n} = 1 + \frac{a_{i_{n-1}}}{a_{i_{n-2}}}
+    .\]
+    Or, more concisely, we can define the subsequence \( b_n \) of \( a_n \) to be \( b_n = a_{i_{n}} \) so that we have
+    \[
+        b_n = 1 + \frac{b_{n-1}}{b_{n-2}}
+    ,\]
+    and \( b_0 = 2, b_1 = 3 \). Surprisingly, there is no good closed form for
+    this recurrence to my knowledge (Mathematica, OEIS, and LLMs suggest no
+    good explicit solution). Multiplying over the denominator and trying to use
+    some tactics a la \textit{Concrete Mathematics} also doesn't work.
+\end{observation}
+
+\end{document}

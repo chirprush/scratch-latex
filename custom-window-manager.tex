@@ -1,0 +1,45 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Making a Custom Window Manager}
+
+Oh boy it's time to have some fun doing some very, \textit{very}, custom ricing. But uhhhh how exactly does one make a custom window manager? It's time to take some notes ig.
+
+Okay so the most accessible starting point I know for something like this is definitely \texttt{dwm}. It's a very fun idea because it allows direct extendability by just, well, coding. It's very easy to install and look through to grok:
+
+\texttt{git clone https://git.suckless.org/dwm}
+
+\subsection*{What is a window manager?}
+
+% If I am to make this an article, I guess I would hav eto actually explain this yeahhh
+It manages windows.
+
+\subsection*{How does the computer know we've made a window manager?}
+
+Results and what you may have to do shall vary depending on what you currently
+use for your operating system. I use Ubuntu, so whenever I open up my computer, I'm greeted with a login and a settings button where I can select between different window managers.
+
+If I take a gander over \texttt{/usr/share/xsessions}, I see a listing of a bunch of \texttt{.desktop} files with names of window managers, so this is probably definitely where we want to look. The files themselves look like your usual \texttt{.desktop} files I suppose. For example, here's how the \texttt{i3.desktop} file looks:
+
+\begin{verbatim}
+[Desktop Entry]
+Name=i3
+Comment=improved dynamic tiling window manager
+Exec=i3
+TryExec=i3
+Type=Application
+X-LightDM-DesktopName=i3
+DesktopNames=i3
+Keywords=tiling;wm;windowmanager;window;manager;
+\end{verbatim}
+
+Most of the entries are self-explanatory for what they specify, but the main entry we care about in this case is the \texttt{Exec=} field, as that's how the computer actually knows what executable to run to, well y'know, manage windows.
+
+\subsection*{What next?}
+
+Okay I've installed \texttt{dwm} from the source, and looking through it, it sure is a lot of C. That's sort of to be expected for a window manager; I don't think it can be any less complex really, but whoo boy it sure looks like a behemoth and not really something one can take head on. Maybe using an IDE/something with a language server is better for this case?
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[a4paper, 12pt]{article}
+
+\usepackage{chirpstyle}
+
+\begin{document}
+
+\section*{Counting Integer Polynomials Over Number Fields}
+
+\begin{blackbox}
+    \begin{problem}
+        % Unfortunately, as the problem stands, this is the only class of \( K
+        % \) for which this works. Using ideals doesn't really work well here
+        % since we're working with polynomials and the Galois conjugates.
+        Let \( K \) be an imaginary quadratic extension of \( \Q \), and let \(
+        \mathcal{O}_K \) be the ring of integers of \( K \). For a fixed \( n
+        \in \Z \), let \( R(n) \) denote the number of polynomials \( P(X) \in
+        \Z[X] \) with distinct roots such that \( P(0) = n \) and \( P(X) \)
+        splits in \( K \). Compute \( R(n) \).
+    \end{problem}
+\end{blackbox}
+
+Firstly, we should verify that our problem even makes sense. For convenience, denote by \( R(n, d) \) the number of polynomials of degree \( d \) for which the above conditions hold. Clearly then,
+\[
+    R(n) = \sum_{d \in \N} R(n, d)
+.\]
+\begin{claim}
+    \( R(n) \) is finite. More precisely, \( R(n, d) \) is always finite, and there exists a natural number \( D \) for which \( R(n, d) = 0 \) for all \( d \ge D \).
+\end{claim}
+
+\begin{proof}
+    % R(n, d) is finite
+
+    % Cutoff value
+    Firstly, observe that, by Dirichlet's theorem, the group of units of \( \mathcal{O}_K \) is finite. Thus, the set of all \( a \) for which \( \mathrm{N}_{K/\Q}(a) \le n \) is finite. This implies that \( R(n, d) = 0 \) for \( d > \mathrm{N}_{K/\Q}(a) \).
+\end{proof}
+
+\end{document}
